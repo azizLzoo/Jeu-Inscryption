@@ -7,7 +7,7 @@ hide empty members
 abstract class Carte {
     - _nom : String
     - _vie : Integer
-    + recevoirDegats(degats : Integer) : void
+    + recevoirDegats(degats : Integer)
     + estMorte() : Boolean
 }
 
@@ -16,7 +16,7 @@ class Animal {
     - _sang : Integer
     - _os : Integer
     - _volant: Boolean
-    + <<create>> Animal(nom: String, vie: Integer, attaque: Integer, sang: Integer, os: Integer, volant: Boolean)
+    + <<create>> Animal(    )
     + attaquer(cible : Carte) : void
 }
 
@@ -28,53 +28,56 @@ Carte <|-- Animal
 Carte <|-- Obstacle
 
 class Plateau {
-    + placerCarte(carte : Carte, position : Integer, estJoueur : Boolean) : void
-    + verifierEmplacementLibre(position : Integer, estJoueur : Boolean) : Boolean
-    + resoudreAttaques(estJoueur : Boolean) : Integer
+    -_LigneAdversaire : Carte[4]
+    -_LigneJoueur : Carte[4]
 }
 
 class Joueur {
     - _compteurOs : Integer
-    + piocher(pioche : Pioche) : void
-    + placerCarte(carte : Animal, position : Integer, plateau : Plateau) : void
-    + sacrifierCartes(nombre : Integer) : void
+    + piocher(pioche : Pioche)
+    + placerCarte(carte : Animal, position : Integer, plateau : Plateau)
+    + sacrifierCartes(nombre : Integer)
 }
 
 class Adversaire {
-    + determinerIntentionsProchainTour() : void
-    + jouerTourAutomatique(plateau : Plateau) : void
 }
 
 Joueur <|-- Adversaire
 
 class Pioche {
     + tirerCarte() : Carte
-    + ajouterCarte(carte : Carte) : void
+    + ajouterCarte(carte : Carte)
 }
 
 class Main {
-    + ajouterCarte(carte : Carte) : void
-    + retirerCarte(carte : Carte) : void
+    + ajouterCarte(carte : Carte)
+    + retirerCarte(carte : Carte)
 }
 
 class Partie {
     - _balanceScore : Integer
-    + demarrerPartie() : void
-    + jouerTour() : void
+    + demarrerPartie()
+    + jouerTour()
     + verifierConditionVictoire() : Boolean
 }
 
 class Jeu {
     - _partiesGagnees : Integer
-    + lancerJeu() : void
-    + proposerNouvelleCarte() : void
+    + lancerJeu()
+    + proposerNouvelleCarte()
 }
 
-Joueur "1" --> "1" Main : possède
-Joueur "1" --> "1" Pioche : possède
-Jeu "1" *-- "1..3" Partie : contient
-Partie "1" *-- "1" Plateau : gère
-Partie "1" *-- "2" Joueur : oppose
-Plateau "1" o-- "0..12" Carte : contient
+class Balance {
+-_score : Integer
+}
+
+Joueur *--> "1 \n -_main" Main : possède
+Joueur *--> "1\n -_pioche" Pioche : possède
+Joueur *--> "1 \n -_score"Balance : possède
+Jeu *--> "1..3 \n -_partie" Partie : contient
+Partie *--> "1 \n -_plateau" Plateau : gère
+Partie *--> "1 \n -_joueur" Joueur
+Partie *--> "1 \n -_adversaire" Adversaire
+Plateau o--> "0..12" Carte : contient
 
 @enduml
