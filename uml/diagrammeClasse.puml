@@ -1,29 +1,80 @@
 @startuml
-'https://plantuml.com/class-diagram
 skinparam classAttributeIconSize 0
 skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
 
-class Adversaire
-class Joueur
-class Pioche
-abstract class Animal
-{
+abstract class Carte {
     - _nom : String
-    -_vie : Integer
+    - _vie : Integer
+    + recevoirDegats(degats : Integer) : void
+    + estMorte() : Boolean
+}
+
+class Animal {
     - _attaque : Integer
-    -_sang : Integer
-    -_os : Integer
-    -_volant: Boolean
-
-    + <<create>> Animal()
-
+    - _sang : Integer
+    - _os : Integer
+    - _volant: Boolean
+    + <<create>> Animal(nom: String, vie: Integer, attaque: Integer, sang: Integer, os: Integer, volant: Boolean)
+    + attaquer(cible : Carte) : void
 }
 
-abstract class Obstacle {
--_vie : Integer
+class Obstacle {
+    + <<create>> Obstacle(nom: String, vie: Integer)
 }
 
+Carte <|-- Animal
+Carte <|-- Obstacle
+
+class Plateau {
+    + placerCarte(carte : Carte, position : Integer, estJoueur : Boolean) : void
+    + verifierEmplacementLibre(position : Integer, estJoueur : Boolean) : Boolean
+    + resoudreAttaques(estJoueur : Boolean) : Integer
+}
+
+class Joueur {
+    - _compteurOs : Integer
+    + piocher(pioche : Pioche) : void
+    + placerCarte(carte : Animal, position : Integer, plateau : Plateau) : void
+    + sacrifierCartes(nombre : Integer) : void
+}
+
+class Adversaire {
+    + determinerIntentionsProchainTour() : void
+    + jouerTourAutomatique(plateau : Plateau) : void
+}
+
+Joueur <|-- Adversaire
+
+class Pioche {
+    + tirerCarte() : Carte
+    + ajouterCarte(carte : Carte) : void
+}
+
+class Main {
+    + ajouterCarte(carte : Carte) : void
+    + retirerCarte(carte : Carte) : void
+}
+
+class Partie {
+    - _balanceScore : Integer
+    + demarrerPartie() : void
+    + jouerTour() : void
+    + verifierConditionVictoire() : Boolean
+}
+
+class Jeu {
+    - _partiesGagnees : Integer
+    + lancerJeu() : void
+    + proposerNouvelleCarte() : void
+}
+
+Joueur "1" --> "1" Main : possède
+Joueur "1" --> "1" Pioche : possède
+Jeu "1" *-- "1..3" Partie : contient
+Partie "1" *-- "1" Plateau : gère
+Partie "1" *-- "2" Joueur : oppose
+Plateau "1" o-- "0..12" Carte : contient
 
 @enduml
