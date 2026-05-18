@@ -1,0 +1,29 @@
+@startuml
+'https://plantuml.com/class-diagram
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+skinparam style strictuml
+hide empty members
+
+class Adversaire
+class Joueur
+class Pioche
+abstract class Animal
+{
+    - _nom : String
+    -_vie : Integer
+    - _attaque : Integer
+    -_sang : Integer
+    -_os : Integer
+    -_volant: Boolean
+
+    + <<create>> Animal()
+
+}
+
+abstract class Obstacle {
+-_vie : Integer
+}
+
+
+@enduml
