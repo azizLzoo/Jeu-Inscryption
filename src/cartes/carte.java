@@ -1,0 +1,32 @@
+package cartes;
+
+public class Carte {
+    private int _vie;
+    private String _nom;
+
+    public Carte(String nom,int vie){
+        this._vie = vie;
+        this._nom = nom;
+    }
+
+    public int getVie(){
+        return _vie;
+    }
+    public String getNom(){
+        return _nom;
+    }
+    protected void setVie(int vie){
+        this._vie = vie;
+    }
+    public void recevoirDegats(int degats){
+        this._vie -= degats;
+        if (this._vie < 0){
+            this._vie = 0;
+        }
+    }
+    public boolean estMorte(){
+        return this._vie <= 0;
+    }
+    public void afficherCarte();
+
+}
