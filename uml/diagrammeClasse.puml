@@ -3,7 +3,6 @@ skinparam classAttributeIconSize 0
 skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
-
 class Carte {
     - _nom : String
     - _vie : Integer
@@ -14,28 +13,67 @@ class Carte {
     + estMorte() : Boolean
     + afficherCarte()
 }
-
-class Animal {
+class Animal  {
     - _attaque : Integer
     - _sang : Integer
     - _os : Integer
     - _volant : Boolean
-    + <<create>> Animal()
+    + <<create>> Animal(nom : String, vie : Integer, attaque : Integer, sang : Integer, os : Integer, volant : Boolean)
     + getAttaque() : Integer
     + getSang() : Integer
     + getOs() : Integer
     + isVolant() : Boolean
     + attaquer(cible : Carte)
 }
-
 enum Obstacle {
     Rocher
     Sapin
     + <<create>> Obstacle(nom : String, vie : Integer)
 }
-
 Carte <|-- Animal
 Carte <|-- Obstacle
+
+class Chat {
+    + <<create>> Chat()
+}
+class Grizzly {
+    + <<create>> Grizzly()
+}
+class Coyote {
+    + <<create>> Coyote()
+}
+class Moineau {
+    + <<create>> Moineau()
+}
+class Corbeau {
+    + <<create>> Corbeau()
+}
+class Ecureuil {
+    + <<create>> Ecureuil()
+}
+class Hermine {
+    + <<create>> Hermine()
+}
+class Louveteau {
+    + <<create>> Louveteau()
+}
+class Loup {
+    + <<create>> Loup()
+}
+class Punaise {
+    + <<create>> Punaise()
+}
+
+Animal <|-- Chat
+Animal <|-- Grizzly
+Animal <|-- Coyote
+Animal <|-- Moineau
+Animal <|-- Corbeau
+Animal <|-- Ecureuil
+Animal <|-- Hermine
+Animal <|-- Louveteau
+Animal <|-- Loup
+Animal <|-- Punaise
 
 class Plateau {
     - _ligneAdversaire : Carte[4]
@@ -44,28 +82,8 @@ class Plateau {
     + getLigneAdversaire() : Carte[4]
     + getLigneJoueur() : Carte[4]
 }
-
-
-
-class Main {
-    -_lesCartes : Carte[]
-    + <<create>> Main()
-    + getCartes() : Carte[]
-    + ajouterCarte(carte : Carte)
-    + retirerCarte(carte : Carte)
-}
-
-class Pioche {
-    - _cartes : Carte[15]
-    + <<create>> Pioche()
-    + getPioche() : Carte[15]
-    + tirerCarte() : Carte
-    + ajouterCarte(carte : Carte)
-}
-
 class Joueur {
     - _compteurOs : Integer
-    -_score : Integer
     + <<create>> Joueur()
     + getCompteurOs() : Integer
     + getMain() : Main
@@ -75,13 +93,23 @@ class Joueur {
     + placerCarte(carte : Carte, position : Integer, plateau : Plateau)
     + afficherMain()
 }
-
 class Adversaire {
     + <<create>> Adversaire()
 }
-
 Joueur <|-- Adversaire
-
+class Pioche {
+    - _cartes : Carte[15]
+    + <<create>> Pioche()
+    + getPioche() : Carte[15]
+    + tirerCarte() : Carte
+    + ajouterCarte(carte : Carte)
+}
+class Main {
+    + <<create>> Main()
+    + getCartes() : Carte[]
+    + ajouterCarte(carte : Carte)
+    + retirerCarte(carte : Carte)
+}
 class Partie {
     - _balanceScore : Integer
     + <<create>> Partie(joueur : Joueur, adversaire : Adversaire)
@@ -93,7 +121,6 @@ class Partie {
     + jouerTour()
     + verifierConditionVictoire() : Boolean
 }
-
 class Jeu {
     - _partiesGagnees : Integer
     + <<create>> Jeu()
@@ -101,13 +128,17 @@ class Jeu {
     + getPartie() : Partie
     + lancerJeu()
 }
-
+class Balance {
+    - _score : Integer
+    + <<create>> Balance()
+    + getScore() : Integer
+}
 Joueur *--> "1 \n -_main" Main : possède
 Joueur *--> "1\n -_pioche" Pioche : possède
+Joueur *--> "1 \n -_score" Balance : possède
 Jeu *--> "3 \n -_partie" Partie : contient
 Partie *--> "1 \n -_plateau" Plateau : gère
 Partie *--> "1 \n -_joueur" Joueur
 Partie *--> "1 \n -_adversaire" Adversaire
 Plateau o--> "0..12" Carte : contient
-
 @enduml

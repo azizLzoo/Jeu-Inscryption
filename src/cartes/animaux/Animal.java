@@ -6,7 +6,8 @@ public class Animal extends Carte{
     Integer _os;
     Boolean _volant;
 
-     public Animal (Integer attaque, Integer sang, Integer os, Boolean volant) {
+     public Animal (String nom, Integer vie, Integer attaque, Integer sang, Integer os, Boolean volant) {
+        super(nom, vie);
         _attaque = attaque;
         _sang = sang;
         _os = os;
