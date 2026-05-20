@@ -20,7 +20,7 @@ class Animal {
     - _sang : Integer
     - _os : Integer
     - _volant : Boolean
-    + <<create>> Animal(nom : String, vie : Integer, attaque : Integer, sang : Integer, os : Integer, volant : Boolean)
+    + <<create>> Animal()
     + getAttaque() : Integer
     + getSang() : Integer
     + getOs() : Integer
