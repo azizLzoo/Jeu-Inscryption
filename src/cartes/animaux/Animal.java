@@ -1,5 +1,7 @@
 package cartes.animaux;
 
+import cartes.Carte;
+
 public class Animal extends Carte{
     Integer _attaque;
     Integer _sang;
@@ -30,8 +32,7 @@ public class Animal extends Carte{
         return _volant;
     }
 
-    public attaquer(Carte cible) {
-         Integer nouvelleVie = cible.getVie - _attaque;
-         cible.setVie(nouvelleVie);
+    public void attaquer(Carte cible) {
+        cible.recevoirDegats(_attaque);
     }
 }

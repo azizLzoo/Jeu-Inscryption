@@ -27,6 +27,7 @@ public class Carte {
     public boolean estMorte(){
         return this._vie <= 0;
     }
-    public void afficherCarte();
+
+    public void afficherCarte(){};
 
 }
