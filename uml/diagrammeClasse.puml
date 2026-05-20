@@ -45,11 +45,7 @@ class Plateau {
     + getLigneJoueur() : Carte[4]
 }
 
-class Balance {
-    - _score : Integer
-    + <<create>> Balance()
-    + getScore() : Integer
-}
+
 
 class Main {
     -_lesCartes : Carte[]
@@ -69,6 +65,7 @@ class Pioche {
 
 class Joueur {
     - _compteurOs : Integer
+    -_score : Integer
     + <<create>> Joueur()
     + getCompteurOs() : Integer
     + getMain() : Main
@@ -107,12 +104,10 @@ class Jeu {
 
 Joueur *--> "1 \n -_main" Main : possède
 Joueur *--> "1\n -_pioche" Pioche : possède
-Joueur *--> "1 \n -_score" Balance : possède
 Jeu *--> "3 \n -_partie" Partie : contient
 Partie *--> "1 \n -_plateau" Plateau : gère
 Partie *--> "1 \n -_joueur" Joueur
 Partie *--> "1 \n -_adversaire" Adversaire
 Plateau o--> "0..12" Carte : contient
-Animal *-> "10" Animal
 
 @enduml
