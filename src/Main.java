@@ -1,3 +1,5 @@
+import game.players.*;
+import game.*;
 
 public class Main
 {
@@ -8,7 +10,7 @@ public class Main
         Adversaire emre = new Adversaire();
 
         Jeu j = new Jeu(zya, emre);
-        j.lancerJeu();
+       // j.lancerJeu();
 
 
     }
