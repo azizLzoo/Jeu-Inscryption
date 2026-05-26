@@ -1,31 +1,29 @@
 package game.players;
-
+import cartes.Carte;
 public class Joueur {
     private Integer _compteurOs;
     private Integer _score;
-    private Main _main;
+    private Deck _main;
     private Pioche _pioche;
 
     public Joueur() {
         this._compteurOs = 0;
-        this._main = new Main();
+        this._main = new Deck();
         this._pioche = new Pioche();
-        this._score = new Balance();
+        _pioche.initialiserPiocheDeDepart();
+        this._score = 0;
     }
 
-    public int getBalanceScore() {
-        return _balanceScore;
+    public int getScore() {
+        return _score;
     }
 
-    public Joueur getJoueur() {
-        return _joueur;
-    }
+    public Pioche getPioche() {return _pioche;}
 
-    public Adversaire getAdversaire() {
-        return _adversaire;
-    }
-
-    public Plateau getPlateau() {
-        return _plateau;
+    public Deck getMain() {return _main;}
+    public Carte piocher() {
+        Carte carteTire = _pioche.tirerCarte();
+        _main.ajouterCarte(carteTire);
+        return carteTire;
     }
 }

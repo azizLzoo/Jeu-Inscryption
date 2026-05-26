@@ -2,7 +2,7 @@ package game;
 
 import game.players.Joueur;
 import game.players.Adversaire;
-
+import game.players.*;
 
 public class Partie {
     private Integer _score;
@@ -34,6 +34,6 @@ public class Partie {
     }
 
     public void demarrerPartie() {
-       //Pioche = _joueur.getPioche();
+       Pioche deck = _joueur.getPioche();
     }
 }
