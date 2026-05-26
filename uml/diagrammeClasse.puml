@@ -104,14 +104,14 @@ class Adversaire {
 }
 Joueur <|-- Adversaire
 class Pioche {
-    - _cartes : Carte[15]
+    - _cartes : List<Carte>
     + <<create>> Pioche()
-    + getPioche() : Carte[15]
+    + getPioche() : List<Carte>
     + tirerCarte() : Carte
     + ajouterCarte(carte : Carte)
 }
-class Main {
-    + <<create>> Main()
+class Deck {
+    + <<create>> Deck()
     + getCartes() : Carte[]
     + ajouterCarte(carte : Carte)
     + retirerCarte(carte : Carte)
@@ -139,7 +139,7 @@ class Balance {
     + <<create>> Balance()
     + getScore() : Integer
 }
-Joueur *--> "1 \n -_main" Main : possède
+Joueur *--> "1 \n -_main" Deck : possède
 Joueur *--> "1\n -_pioche" Pioche : possède
 Joueur *--> "1 \n -_score" Balance : possède
 Jeu *--> "3 \n -_partie" Partie : contient
