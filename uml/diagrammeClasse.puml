@@ -25,14 +25,17 @@ class Animal  {
     + isVolant() : Boolean
     + attaquer(cible : Carte)
 }
-enum Obstacle {
-    Rocher
-    Sapin
+class Obstacle {
     + <<create>> Obstacle(nom : String, vie : Integer)
 }
-Carte <|-- Animal
-Carte <|-- Obstacle
-
+class Rocher {
+    + <<create>> Rocher()
+}
+class Sapin {
+    + <<create>> Sapin()
+}
+Obstacle <|-- Rocher
+Obstacle <|-- Sapin
 class Chat {
     + <<create>> Chat()
 }
@@ -81,6 +84,8 @@ class Plateau {
     + <<create>> Plateau()
     + getLigneAdversaire() : Carte[4]
     + getLigneJoueur() : Carte[4]
+    - _ligneAnnonce() : Carte[4]
+    + getLigneAnnonce() : Carte[4]
 }
 class Joueur {
     - _compteurOs : Integer
@@ -92,6 +97,7 @@ class Joueur {
     + piocher(pioche : Pioche)
     + placerCarte(carte : Carte, position : Integer, plateau : Plateau)
     + afficherMain()
+    + sacrifierCarte(carte : Carte, plateau : Plateau)
 }
 class Adversaire {
     + <<create>> Adversaire()
