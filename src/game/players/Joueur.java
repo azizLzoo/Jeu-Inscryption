@@ -27,7 +27,7 @@ public class Joueur {
 
     public Deck getMain() {return _main;}
     public Carte getCarte(Integer index) {
-        return _main.getDeck().get(index);
+        return _main.getCarte(index);
     }
     public Carte piocher() {
         Carte carteTire = _pioche.tirerCarte();
@@ -35,10 +35,12 @@ public class Joueur {
         return carteTire;
     }
 
-    public void afficherMain() {
+    public String afficherMain() {
+        String main ="";
         for(int i=0; i<_main.getDeck().size(); i++) {
-            System.out.println("Carte " + i + " : " + getCarte(i).getNom() );
+            main += "Carte " + (i+1) + " : " + getCarte(i).getNom() + System.lineSeparator();
         }
+        return main;
     }
 
     public void placerCarte(Carte carte, Integer position, Plateau plateau) {

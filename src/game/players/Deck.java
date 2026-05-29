@@ -11,7 +11,15 @@ public class Deck {
     }
 
     public List<Carte> getDeck() {
-        return _deck;
+        List<Carte> copie = new ArrayList<>();
+        for(int i =0; i< _deck.size(); i++) {
+            copie.add(new Carte(_deck.get(i)));
+        }
+        return copie;
+    }
+
+    public Carte getCarte(Integer i) {
+        return new Carte(_deck.get(i));
     }
 
     public void ajouterCarte(Carte carte) {

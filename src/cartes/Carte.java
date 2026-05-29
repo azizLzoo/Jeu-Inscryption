@@ -8,6 +8,10 @@ public class Carte {
         this._vie = vie;
         this._nom = nom;
     }
+    public Carte(Carte carte) {
+        this._vie = carte._vie;
+        this._nom = carte._nom;
+    }
 
     public int getVie(){
         return _vie;

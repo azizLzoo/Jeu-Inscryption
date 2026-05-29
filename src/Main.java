@@ -19,7 +19,7 @@ public class Main {
 
         // Afficher la main
         System.out.println("\n=== Main du joueur ===");
-        joueur.afficherMain();
+        System.out.println(joueur.afficherMain());
 
         // Afficher la pioche
         joueur.getPioche().afficherPioche();

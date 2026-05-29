@@ -40,15 +40,22 @@ public class Pioche {
         _pioche.add(carte);
     }
 
-    public void afficherPioche() {
-        System.out.println("Pioche");
-        System.out.println("*-----------*");
-        System.out.println("|           |");
-        System.out.println("|           |");
-        System.out.println("|    " + String.format("%-6s", _pioche.size()) + "   |");
-        System.out.println("|  cartes   |");
-        System.out.println("|           |");
-        System.out.println("*-----------*");
+    public String afficherPioche() {
+        String pioche = "";
+        pioche += "Pioche\n";
+        pioche += "*-----------*\n";
+        pioche += "|           |\n";
+        pioche += "|           |\n";
+        pioche += "|   " + String.format("%-6s", _pioche.size()) + "   |\n";
+        pioche += "|  cartes   |\n";
+        pioche += "|           |\n";
+        pioche += "*-----------*\n";
+
+        return pioche;
     }
 
+    @Override
+    public String toString() {
+        return afficherPioche();
+    }
 }

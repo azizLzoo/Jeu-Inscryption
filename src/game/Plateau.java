@@ -1,7 +1,6 @@
 package game;
 
 import cartes.Carte;
-import cartes.animaux.Animal;
 
 public class Plateau {
     private Carte[] _ligneAdversaire;
@@ -91,99 +90,9 @@ public class Plateau {
     }
 
     public void afficherPlateau() {
-        // Ligne adversaire (haut)
-        afficherLigne(_ligneAdversaire, "adversaire");
-
-        // Flèches entre les deux lignes
-        System.out.println("        ||              ||              ||              ||");
-        System.out.println("        \\/              \\/              \\/              \\/");
-
-        // Ligne joueur (bas) avec score au milieu
-        afficherLigne(_ligneJoueur, "joueur");
-    }
-
-    private void afficherLigne(Carte[] ligne, String type) {
-        // Ligne du haut de chaque carte
-        StringBuilder haut = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                haut.append("  *************   ");
-            } else {
-                haut.append("  *-----------*   ");
-            }
-        }
-        System.out.println(haut);
-
-        // Nom de la carte
-        StringBuilder nom = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                haut.append("  *           *   ");
-            } else {
-                nom.append("  | " + String.format("%-10s", ligne[i].getNom()) + "|   ");
-            }
-        }
-        System.out.println(nom);
-
-        // Séparateur nom / stats
-        StringBuilder sep = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                sep.append("  *           *   ");
-            } else {
-                sep.append("  |-----------|   ");
-            }
-        }
-        System.out.println(sep);
-
-        // PV
-        StringBuilder pv = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                pv.append("  *           *   ");
-            } else {
-                pv.append("  | PV: " + String.format("%-5s", ligne[i].getVie()) + "|   ");
-            }
-        }
-        System.out.println(pv);
-
-        // Attaque (seulement pour les animaux)
-        StringBuilder att = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                att.append("  *           *   ");
-            } else if (ligne[i] instanceof Animal) {
-                Animal a = (Animal) ligne[i];
-                att.append("  | Att: " + String.format("%-4s", a.getAttaque()) + "|   ");
-            } else {
-                att.append("  |           |   ");
-            }
-        }
-        System.out.println(att);
-
-        // Volant (seulement pour les animaux volants)
-        StringBuilder volant = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                volant.append("  *           *   ");
-            } else if (ligne[i] instanceof Animal && ((Animal) ligne[i]).isVolant()) {
-                volant.append("  | Volant    |   ");
-            } else {
-                volant.append("  |           |   ");
-            }
-        }
-        System.out.println(volant);
-
-        // Ligne du bas de chaque carte
-        StringBuilder bas = new StringBuilder();
-        for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                bas.append("  *************   ");
-            } else {
-                bas.append("  *-----------*   ");
-            }
-        }
-        System.out.println(bas);
+        System.out.println("Ligne annonce  : " + ligneToString(_ligneAnnonce));
+        System.out.println("Ligne adversaire: " + ligneToString(_ligneAdversaire));
+        System.out.println("Ligne joueur   : " + ligneToString(_ligneJoueur));
     }
 
     private String ligneToString(Carte[] ligne) {
