@@ -40,4 +40,15 @@ public class Pioche {
         _pioche.add(carte);
     }
 
+    public void afficherPioche() {
+        System.out.println("Pioche");
+        System.out.println("*-----------*");
+        System.out.println("|           |");
+        System.out.println("|           |");
+        System.out.println("|    " + String.format("%-6s", _pioche.size()) + "   |");
+        System.out.println("|  cartes   |");
+        System.out.println("|           |");
+        System.out.println("*-----------*");
+    }
+
 }
