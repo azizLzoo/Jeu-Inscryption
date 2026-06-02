@@ -44,6 +44,12 @@ public class Joueur {
     }
 
     public void placerCarte(Carte carte, Integer position, Plateau plateau) {
+
+        if (!plateau.emplacementLibreJoueur(position)) {
+            System.out.println("Emplacement occupé ! Choisissez une autre position.");
+            return;
+        }
+
         if (!(carte instanceof Animal)) {
             // Obstacles ou autres cartes sans coût
             plateau.placerCarteJoueur(carte, position);
@@ -55,7 +61,6 @@ public class Joueur {
         int coutSang = animal.getSang();
         int coutOs   = animal.getOs();
 
-        // --- Coût en OS ---
         if (coutOs > 0) {
             if (_compteurOs < coutOs) {
                 System.out.println("Pas assez d'os ! (besoin : " + coutOs + ", dispo : " + _compteurOs + ")");
@@ -65,18 +70,17 @@ public class Joueur {
             System.out.println("Vous dépensez " + coutOs + " os. Os restants : " + _compteurOs);
         }
 
-        // --- Coût en SANG ---
         if (coutSang > 0) {
             if (!demanderSacrifices(coutSang, plateau)) {
+                if (coutOs > 0) {
+                    _compteurOs += coutOs;
+                    System.out.println("Action annulée. Os remboursés : " + _compteurOs);
+                }
                 return; // sacrifices insuffisants ou annulés
             }
         }
 
         // --- Placement ---
-        if (!plateau.emplacementLibreJoueur(position)) {
-            System.out.println("Emplacement occupé ! Choisissez une autre position.");
-            return;
-        }
 
         plateau.placerCarteJoueur(carte, position);
         _main.retirerCarte(carte);

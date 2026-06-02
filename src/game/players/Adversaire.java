@@ -1,4 +1,7 @@
 package game.players;
 
-public class Adversaire {
+public class Adversaire extends Joueur{
+    public Adversaire() {
+        super();
+    }
 }
