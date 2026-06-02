@@ -32,6 +32,22 @@ public class Carte {
         return this._vie <= 0;
     }
 
-    public void afficherCarte(){};
+    public String afficherCarte(){
+        String carte= "";
+        carte += "Pioche\n";
+        carte += "*-----------*\n";
+        carte += "|           |\n";
+        carte += "|           |\n";
+        carte += "|   " + _nom +"     |\n";
+        carte += "|    "+_vie+"       |\n";
+        carte += "|           |\n";
+        carte += "*-----------*\n";
+
+        return carte ;
+    };
+
+    public String toString() {
+        return afficherCarte();
+    }
 
 }

@@ -27,7 +27,13 @@ public class Pioche {
         Collections.shuffle(_pioche);
     }
 
-    public List<Carte> getPioche() {return _pioche;}
+    public List<Carte> getPioche() {
+        List<Carte> copie = new ArrayList<>();
+        for(int i =0; i<_pioche.size(); i++)    
+        {
+            copie.add(new Carte(_pioche.get(i)));
+        }
+        return copie;}
 
     public Carte tirerCarte() {
         if(_pioche.isEmpty()) {

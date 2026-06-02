@@ -86,8 +86,6 @@ public class Joueur {
     /**
      * Demande au joueur de choisir des cartes à sacrifier pour payer le coût en sang.
      * Chaque carte sacrifiée vaut 1 sang. Les os sont récupérés.
-     *
-     * @param coutSang  nombre de sacrifices nécessaires
      */
     private boolean demanderSacrifices(int coutSang, Plateau plateau) {
         // Compter les cartes disponibles sur le plateau pour sacrifice
