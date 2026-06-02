@@ -97,7 +97,6 @@ public class Partie {
         }
 
         if (cartesDisponibles < coutSang) {
-            System.out.println("Pas assez de créatures à sacrifier ! (besoin : " + coutSang + ")");
             return false;
         }
 

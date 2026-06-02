@@ -22,7 +22,7 @@ public class Main {
         System.out.println(joueur.afficherMain());
 
         // Afficher la pioche
-        joueur.getPioche().afficherPioche();
+        joueur.getPioche().toString();
 
         // Afficher le plateau vide
         System.out.println("\n=== Plateau ===");

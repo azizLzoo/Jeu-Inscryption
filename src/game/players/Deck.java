@@ -17,7 +17,7 @@ public class Deck {
         }
         return copie;
     }
-
+    public int getNombreCartes() {return _deck.size();}
     public Carte getCarte(Integer i) {
         return new Carte(_deck.get(i));
     }

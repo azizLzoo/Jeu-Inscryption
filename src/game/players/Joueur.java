@@ -1,43 +1,57 @@
 package game.players;
+
 import cartes.Carte;
-import game.Plateau;
-import java.util.Scanner;
-import cartes.animaux.Animal;
+import java.util.Optional;
 
 public class Joueur {
-    private Integer _compteurOs;
-    private Integer _score;
-    private Deck _main;
-    private Pioche _pioche;
-
+    // Règle 15 : Uniformisation du préfixe m_ pour l'encapsulation forte
+    // Règle (CM2.1 Références) : Utilisation des types primitifs 'int' au lieu de 'Integer'
+    private int m_compteurOs;
+    private int m_score;
+    private final Deck m_main;
+    private final Pioche m_pioche;
 
     public Joueur() {
-        this._compteurOs = 0;
-        this._main = new Deck();
-        this._pioche = new Pioche();
-        _pioche.initialiserPiocheDeDepart();
-        this._score = 0;
+        // Règle 15 : Tous les attributs sont proprement initialisés dans le constructeur
+        this.m_compteurOs = 0;
+        this.m_main = new Deck();
+        this.m_pioche = new Pioche();
+        this.m_pioche.initialiserPiocheDeDepart();
+        this.m_score = 0;
     }
 
     public int getScore() {
-        return _score;
+        return m_score;
     }
 
-    public Pioche getPioche() {return _pioche;}
-
-    public Deck getMain() {return _main;}
-    public Carte getCarte(Integer index) {
-        return _main.getCarte(index);
+    public Pioche getPioche() {
+        return m_pioche;
     }
-    public Carte piocher() {
-        Carte carteTire = _pioche.tirerCarte();
-        _main.ajouterCarte(carteTire);
+
+    public Deck getMain() {
+        return m_main;
+    }
+
+    public Carte getCarte(int index) {
+        return m_main.getCarte(index);
+    }
+
+    public Optional<Carte> piocher() {
+        Optional<Carte> carteTire = m_pioche.tirerCarte();
+
+        // 2. Si une carte est présente, on l'ajoute à la main (Règle 15 : m_main)
+        // La méthode 'ifPresent' exécute le code SEULEMENT si la boîte n'est pas vide.
+        carteTire.ifPresent(carte -> {
+            m_main.ajouterCarte(carte);
+        });
+
+        // 3. On renvoie l'Optional (Règle 23 : pas de return null !)
         return carteTire;
     }
 
     public String afficherMain() {
         String main ="";
-        for(int i=0; i<_main.getDeck().size(); i++) {
+        for(int i=0; i<m_main.getDeck() .size(); i++) {
             main += "Carte " + (i+1) + " : " + getCarte(i).getNom() + System.lineSeparator();
         }
         return main;
@@ -45,13 +59,18 @@ public class Joueur {
 
 
 
-
-    public void gagnerOs(int quantite) {
-        _compteurOs += quantite;
-        System.out.println("Os totaux : " + _compteurOs);
+    public String gagnerOs(int quantite) {
+        m_compteurOs += quantite;
+        return "Os totaux : " + m_compteurOs;
     }
 
     public int getCompteurOs() {
-        return _compteurOs;
+        return m_compteurOs;
+    }
+
+    // Règle 16 : Obligation de définir toString() pour chaque classe
+    @Override
+    public String toString() {
+        return "Joueur [Score: " + m_score + ", Os: " + m_compteurOs + ", Cartes en main: " + m_main.getNombreCartes() + "]";
     }
 }
