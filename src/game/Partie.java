@@ -1,8 +1,12 @@
 package game;
 
+import cartes.Carte;
+import cartes.animaux.Animal;
 import game.players.Joueur;
 import game.players.Adversaire;
 import game.players.*;
+
+import java.util.Scanner;
 
 public class Partie {
     private Integer _score;
@@ -35,5 +39,96 @@ public class Partie {
 
     public void demarrerPartie() {
        Pioche deck = _joueur.getPioche();
+    }
+
+    public String placerCarte(Carte carte, Integer position, Plateau plateau) throws Exception{
+        String txt = "";
+        if (!plateau.emplacementLibreJoueur(position)) {
+            throw new Exception("Emplacement occupé ! Choisissez une autre position.");
+        }
+        Deck main = _joueur.getMain();
+        Integer compteurOs = _joueur.getCompteurOs();
+        if (!(carte instanceof Animal)) {
+            // Obstacles ou autres cartes sans coût
+            plateau.placerCarteJoueur(carte, position);
+            main.retirerCarte(carte);
+            return txt;
+        }
+
+        Animal animal = (Animal) carte;
+        int coutSang = animal.getSang();
+        int coutOs   = animal.getOs();
+
+        if (coutOs > 0) {
+            if (compteurOs < coutOs) {
+                throw new Exception("Pas assez d'os ! (besoin : " + coutOs + ", dispo : " + compteurOs + ")");
+
+            }
+            compteurOs -= coutOs;
+            txt+="Vous dépensez " + coutOs + " os. Os restants : " + compteurOs.toString() + "\n";
+        }
+
+        if (coutSang > 0) {
+            if (!demanderSacrifices(coutSang, plateau)) {
+                if (coutOs > 0) {
+                    compteurOs += coutOs;
+                    throw new Exception("Action annulée, sacrifices insuffisants. Os remboursés : " + compteurOs);
+                }
+                throw new Exception("Action annulée, sacrifices insuffisants.") ;
+            }
+        }
+
+
+        plateau.placerCarteJoueur(carte, position);
+        main.retirerCarte(carte);
+        txt+= carte.getNom() + " placé en position " + position + ".\n";
+        return txt;
+    }
+
+    /**
+     * Demande au joueur de choisir des cartes à sacrifier pour payer le coût en sang.
+     * Chaque carte sacrifiée vaut 1 sang. Les os sont récupérés.
+     */
+    private boolean demanderSacrifices(int coutSang, Plateau plateau) {
+        // Compter les cartes disponibles sur le plateau pour sacrifice
+        int cartesDisponibles = 0;
+        for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
+            if (plateau.getCarteJoueur(i) != null) cartesDisponibles++;
+        }
+
+        if (cartesDisponibles < coutSang) {
+            System.out.println("Pas assez de créatures à sacrifier ! (besoin : " + coutSang + ")");
+            return false;
+        }
+
+        System.out.println("Choisissez " + coutSang + " créature(s) à sacrifier :");
+        plateau.afficherPlateau();
+
+        int sacrificesEffectues = 0;
+        Scanner scanner = new Scanner(System.in);
+
+        while (sacrificesEffectues < coutSang) {
+            System.out.print("Position de la créature à sacrifier (0-3) : ");
+            int pos = scanner.nextInt();
+
+            if (pos < 0 || pos >= Plateau.NB_EMPLACEMENTS) {
+                System.out.println("Position invalide.");
+                continue;
+            }
+
+            Carte cible = plateau.getCarteJoueur(pos);
+            if (cible == null) {
+                System.out.println("Aucune créature à cette position.");
+                continue;
+            }
+
+            // Sacrifice : on retire la carte et on gagne 1 os
+            plateau.retirerCarteJoueur(pos);
+            _joueur.gagnerOs(1);
+            System.out.println(cible.getNom() + " sacrifié ! +1 os.");
+            sacrificesEffectues++;
+        }
+
+        return true;
     }
 }

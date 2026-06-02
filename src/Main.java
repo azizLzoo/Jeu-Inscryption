@@ -30,7 +30,6 @@ public class Main {
 
         // Placer la carte 0 en position 0
         System.out.println("\n=== Placement carte 0 en position 0 ===");
-        joueur.placerCarte(joueur.getCarte(0), 0, plateau);
 
         // Afficher le plateau après placement
         System.out.println("\n=== Plateau après placement ===");
