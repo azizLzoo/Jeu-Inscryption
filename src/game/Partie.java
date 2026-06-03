@@ -49,7 +49,6 @@ public class Partie {
         Deck main = _joueur.getMain();
         Integer compteurOs = _joueur.getCompteurOs();
         if (!(carte instanceof Animal)) {
-            // Obstacles ou autres cartes sans coût
             plateau.placerCarteJoueur(carte, position);
             main.retirerCarte(carte);
             return txt;
@@ -140,5 +139,22 @@ public class Partie {
         }
 
         return true;
+    }
+
+    public boolean verifierVictoire() {
+        if(_joueur.getScore() >= 5) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean partieFinie() {
+        if(verifierVictoire() == true) {
+            return true;
+        }
+        if(_joueur.getScore() == -5) {
+            return true;
+        }
+        return false;
     }
 }
