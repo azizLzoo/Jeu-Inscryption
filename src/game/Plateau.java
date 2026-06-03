@@ -23,13 +23,11 @@ public class Plateau {
     }
 
     public Carte getCarteAdversaire(int position){
-        Carte copie = new Carte(_ligneAdversaire[position]);
-        return copie;
+        return _ligneAdversaire[position];
     }
 
     public Carte getCarteJoueur(int position) {
-        Carte copie = new Carte(_ligneJoueur[position]);
-        return copie;
+       return _ligneJoueur[position];
     }
 
     public boolean emplacementLibreJoueur(int position) {

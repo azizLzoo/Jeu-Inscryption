@@ -23,7 +23,9 @@ public class Joueur {
     public int getScore() {
         return m_score;
     }
-
+    public void gagnerPoint(int points) {
+        m_score += points;
+    }
     public Pioche getPioche() {
         return m_pioche;
     }
@@ -39,13 +41,10 @@ public class Joueur {
     public Optional<Carte> piocher() {
         Optional<Carte> carteTire = m_pioche.tirerCarte();
 
-        // 2. Si une carte est présente, on l'ajoute à la main (Règle 15 : m_main)
-        // La méthode 'ifPresent' exécute le code SEULEMENT si la boîte n'est pas vide.
         carteTire.ifPresent(carte -> {
             m_main.ajouterCarte(carte);
         });
 
-        // 3. On renvoie l'Optional (Règle 23 : pas de return null !)
         return carteTire;
     }
 
@@ -59,9 +58,8 @@ public class Joueur {
 
 
 
-    public String gagnerOs(int quantite) {
+    public void gagnerOs(int quantite) {
         m_compteurOs += quantite;
-        return "Os totaux : " + m_compteurOs;
     }
 
     public int getCompteurOs() {

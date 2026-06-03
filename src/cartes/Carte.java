@@ -1,7 +1,7 @@
 package cartes;
 
 public class Carte {
-    private int _vie;
+    private Integer _vie;
     private String _nom;
 
     public Carte(String nom,int vie){
@@ -28,6 +28,9 @@ public class Carte {
             this._vie = 0;
         }
     }
+    public int getPuissanceAttaque() {
+        return 0;
+    }
     public boolean estMorte(){
         return this._vie <= 0;
     }
@@ -45,6 +48,10 @@ public class Carte {
 
         return carte ;
     };
+
+    public boolean estVolant() {
+        return false;
+    }
 
     public String toString() {
         return afficherCarte();

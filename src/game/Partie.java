@@ -85,10 +85,21 @@ public class Partie {
         return txt;
     }
 
-    /**
-     * Demande au joueur de choisir des cartes à sacrifier pour payer le coût en sang.
-     * Chaque carte sacrifiée vaut 1 sang. Les os sont récupérés.
-     */
+    private void attaquer(Carte[] ligneAttaquant, Carte[] ligneCible) {
+        for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
+            Carte carte = ligneAttaquant[i];
+            if (carte != null) {
+                int degat = carte.getPuissanceAttaque();
+                if (carte.estVolant() || ligneCible[i] == null) {
+                    _joueur.gagnerPoint(degat);
+                } else {
+                    ligneCible[i].recevoirDegats(degat);
+                }
+            }
+        }
+        _plateau.nettoyerMortes();
+    }
+
     private boolean demanderSacrifices(int coutSang, Plateau plateau) {
         // Compter les cartes disponibles sur le plateau pour sacrifice
         int cartesDisponibles = 0;

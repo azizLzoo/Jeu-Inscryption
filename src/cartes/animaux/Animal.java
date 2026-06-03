@@ -3,10 +3,10 @@ package cartes.animaux;
 import cartes.Carte;
 
 public class Animal extends Carte{
-    Integer _attaque;
-    Integer _sang;
-    Integer _os;
-    Boolean _volant;
+    private Integer _attaque;
+    private Integer _sang;
+    private Integer _os;
+    private Boolean _volant;
 
      public Animal (String nom, Integer vie, Integer attaque, Integer sang, Integer os, Boolean volant) {
         super(nom, vie);
@@ -15,8 +15,8 @@ public class Animal extends Carte{
         _os = os;
         _volant = volant;
      }
-
-    public int getAttaque() {
+    @Override
+    public int getPuissanceAttaque() {
         return _attaque;
     }
 
@@ -28,9 +28,8 @@ public class Animal extends Carte{
         return _os;
     }
 
-    public boolean isVolant() {
-        return _volant;
-    }
+    @Override
+    public boolean estVolant() {return _volant;}
 
     public void attaquer(Carte cible) {
         cible.recevoirDegats(_attaque);
