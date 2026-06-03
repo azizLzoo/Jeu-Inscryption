@@ -57,4 +57,8 @@ public class Carte {
         return afficherCarte();
     }
 
+    public void subirEffetPuant() {
+
+    }
+
 }
