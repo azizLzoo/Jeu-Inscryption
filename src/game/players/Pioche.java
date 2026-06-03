@@ -3,12 +3,13 @@ package game.players;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional; // Requis pour respecter la règle 23
+import java.util.Optional;
 import cartes.Carte;
+import java.util.Random;
 import cartes.animaux.*;
 
 public class Pioche {
-    // Règle 15 : Utilisation du préfixe m_ pour l'attribut
+
     private final List<Carte> m_pioche;
 
     public Pioche() {
@@ -16,17 +17,33 @@ public class Pioche {
     }
 
     public void initialiserPiocheDeDepart() {
-        for (int i = 0; i < 10; i++) {
-            m_pioche.add(new Ecureuil());
+        List<Carte> cartesRares = new ArrayList<>();
+        cartesRares.add(new Hermine());
+        cartesRares.add(new Louveteau());
+        cartesRares.add(new Punaise());
+        cartesRares.add(new Corbeau());
+        cartesRares.add(new Loup());
+        cartesRares.add(new Grizzly());
+        cartesRares.add(new Moineau());
+        cartesRares.add(new Vipere());
+        cartesRares.add(new Porcepic());
+        cartesRares.add(new Elan());
+        cartesRares.add(new Coyote());
+
+        Random random = new Random();
+
+        for (int i = 0; i < 15; i++) {
+            int tirage = random.nextInt(100);
+            if (tirage < 60) {
+                // 60% de chance d' Ecureuil
+                m_pioche.add(new Ecureuil());
+            } else {
+                // 40% de chance carte rares
+                int index = random.nextInt(cartesRares.size());
+                m_pioche.add(cartesRares.get(index));
+            }
         }
 
-        m_pioche.add(new Hermine());
-        m_pioche.add(new Louveteau());
-        m_pioche.add(new Punaise());
-        m_pioche.add(new Corbeau());
-        m_pioche.add(new Punaise());
-
-        // On mélange le tout
         Collections.shuffle(m_pioche);
     }
 
@@ -38,7 +55,7 @@ public class Pioche {
 
     public Optional<Carte> tirerCarte() {
         if (m_pioche.isEmpty()) {
-            return Optional.empty(); // Règle 24 : Préférer Optional::empty() à null
+            return Optional.empty();
         }
         return Optional.of(m_pioche.remove(0));
     }
@@ -47,8 +64,7 @@ public class Pioche {
         m_pioche.add(carte);
     }
 
-    // Règles 10 & 18 : L'affichage du rectangle ASCII a été retiré de la logique métier.
-    // Règle 16 : Définition d'un toString() simple et informatif.
+
     @Override
     public String toString() {
         return "Pioche contenant " + m_pioche.size() + " carte(s).";
