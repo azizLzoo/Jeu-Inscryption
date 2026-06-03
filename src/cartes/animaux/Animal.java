@@ -34,4 +34,19 @@ public class Animal extends Carte{
     public void attaquer(Carte cible) {
         cible.recevoirDegats(_attaque);
     }
+
+    @Override
+    public void subirEffetPuant() {
+        _attaque -= 1;
+        if (_attaque < 0) {
+            _attaque = 0;
+        }
+    }
+
+    public void reduireAttaque(int montant) {
+        _attaque -= montant;
+        if (_attaque < 0) {
+            _attaque = 0;
+        }
+    }
 }
