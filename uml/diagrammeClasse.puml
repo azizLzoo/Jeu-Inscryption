@@ -3,148 +3,213 @@ skinparam classAttributeIconSize 0
 skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
-class Carte {
-    - _nom : String
-    - _vie : Integer
-    + <<create>> Carte(nom : String, vie : Integer)
-    + getNom() : String
-    + getVie() : Integer
-    + recevoirDegats(degats : Integer)
-    + estMorte() : Boolean
-    + afficherCarte()
-}
-class Animal  {
-    - _attaque : Integer
-    - _sang : Integer
-    - _os : Integer
-    - _volant : Boolean
-    + <<create>> Animal(nom : String, vie : Integer, attaque : Integer, sang : Integer, os : Integer, volant : Boolean)
-    + getAttaque() : Integer
-    + getSang() : Integer
-    + getOs() : Integer
-    + isVolant() : Boolean
-    + attaquer(cible : Carte)
-}
-class Obstacle {
-    + <<create>> Obstacle(nom : String, vie : Integer)
-}
-class Rocher {
-    + <<create>> Rocher()
-}
-class Sapin {
-    + <<create>> Sapin()
-}
-Obstacle <|-- Rocher
-Obstacle <|-- Sapin
-class Chat {
-    + <<create>> Chat()
-}
-class Grizzly {
-    + <<create>> Grizzly()
-}
-class Coyote {
-    + <<create>> Coyote()
-}
-class Moineau {
-    + <<create>> Moineau()
-}
-class Corbeau {
-    + <<create>> Corbeau()
-}
-class Ecureuil {
-    + <<create>> Ecureuil()
-}
-class Hermine {
-    + <<create>> Hermine()
-}
-class Louveteau {
-    + <<create>> Louveteau()
-}
-class Loup {
-    + <<create>> Loup()
-}
-class Punaise {
-    + <<create>> Punaise()
+
+
+package cartes {
+
+    class Carte {
+        - _vie : Integer
+        - _nom : String
+        + Carte(nom: String, vie: int)
+        + Carte(carte: Carte)
+        + getVie() : int
+        + getNom() : String
+        # setVie(vie: int) : void
+        + recevoirDegats(degats: int) : void
+        + getPuissanceAttaque() : int
+        + estMorte() : boolean
+        + estVolant() : boolean
+        + afficherCarte() : String
+        + subirEffetPuant() : void
+        + toString() : String
+    }
+
+    interface Pouvoir {
+        + activerPouvoir(plateau: Plateau, position: int, estCoteJoueur: boolean) : void
+        + getNomPouvoir() : String
+    }
+
+    package animaux {
+
+        class Animal extends Carte {
+            - _attaque : Integer
+            - _sang : Integer
+            - _os : Integer
+            - _volant : Boolean
+            + Animal(nom: String, vie: Integer, attaque: Integer, sang: Integer, os: Integer, volant: Boolean)
+            + getPuissanceAttaque() : int
+            + getSang() : int
+            + getOs() : int
+            + estVolant() : boolean
+            + attaquer(cible: Carte) : void
+            + subirEffetPuant() : void
+            + reduireAttaque(montant: int) : void
+        }
+
+        class Chat extends Animal
+        class Corbeau extends Animal
+        class Coyote extends Animal
+        class Ecureuil extends Animal
+        class Elan extends Animal
+        class Grizzly extends Animal
+        class Hermine extends Animal
+        class Loup extends Animal
+        class Louveteau extends Animal
+        class Moineau extends Animal
+        class Porcepic extends Animal
+        class Punaise extends Animal
+        class Vipere extends Animal
+    }
+
+    package obstacles {
+        class Obstacle extends Carte {
+            + Obstacle(nom: String, vie: Integer)
+        }
+        class Rocher extends Obstacle
+        class Sapin extends Obstacle
+    }
 }
 
-Animal <|-- Chat
-Animal <|-- Grizzly
-Animal <|-- Coyote
-Animal <|-- Moineau
-Animal <|-- Corbeau
-Animal <|-- Ecureuil
-Animal <|-- Hermine
-Animal <|-- Louveteau
-Animal <|-- Loup
-Animal <|-- Punaise
+package game {
 
-class Plateau {
-    - _ligneAdversaire : Carte[4]
-    - _ligneJoueur : Carte[4]
-    + <<create>> Plateau()
-    + getLigneAdversaire() : Carte[4]
-    + getLigneJoueur() : Carte[4]
-    - _ligneAnnonce() : Carte[4]
-    + getLigneAnnonce() : Carte[4]
+    class Jeu {
+        - _partiesGagnees : Integer
+        - _partie : Partie
+        + Jeu(joueur: Joueur, adversaire: Adversaire)
+        + getPartiesGagnees() : Integer
+        + setPartieGagnees(nb: Integer) : void
+        + lancerJeu() : void
+    }
+
+    class Partie {
+        - _score : Integer
+        - _joueur : Joueur
+        - _adversaire : Adversaire
+        - _plateau : Plateau
+        - _partieAffichage : DeroulePartie
+        + Partie(joueur: Joueur, adversaire: Adversaire)
+        + getBalanceScore() : int
+        + getJoueur() : Joueur
+        + getAdversaire() : Adversaire
+        + getPlateau() : Plateau
+        + demarrerPartie() : void
+        + placerCarte(carte: Carte, position: Integer, plateau: Plateau) : String
+        + verifierVictoire() : boolean
+        + partieFinie() : boolean
+        - attaquer(ligneAttaquant: Carte[], ligneCible: Carte[]) : void
+        - sacrificesDispo(coutSang: int, plateau: Plateau) : boolean
+    }
+
+    class Plateau {
+        + {static} NB_EMPLACEMENTS : int
+        + Plateau()
+        + get_ligneAdversaire() : Carte[]
+        + get_ligneJoueur() : Carte[]
+        + getCarteAdversaire(position: int) : Carte
+        + getCarteJoueur(position: int) : Carte
+        + emplacementLibreJoueur(position: int) : boolean
+        + emplacementLibreAdversaire(position: int) : boolean
+        + placerCarteJoueur(carte: Carte, position: int) : void
+        + placerCarteAdversaire(carte: Carte, position: int) : void
+        + placerCarteAnnonce(carte: Carte, position: int) : void
+        + retirerCarteJoueur(position: int) : void
+        + retirerCarteAdversaire(position: int) : void
+        + nettoyerMortes() : void
+        + afficherPlateau() : void
+    }
+
+    package players {
+
+        class Joueur {
+            - m_compteurOs : int
+            - m_score : int
+            - m_main : Deck
+            - m_pioche : Pioche
+            + Joueur()
+            + getScore() : int
+            + getCompteurOs() : int
+            + getPioche() : Pioche
+            + getMain() : Deck
+            + getCarte(index: int) : Carte
+            + piocher() : Optional<Carte>
+            + gagnerPoint(points: int) : void
+            + gagnerOs(quantite: int) : void
+            + afficherMain() : String
+            + toString() : String
+        }
+
+        class Adversaire {
+            + Adversaire()
+        }
+
+        class Pioche {
+            - m_pioche : List<Carte>
+            + Pioche()
+            + initialiserPiocheDeDepart() : void
+            + getPioche() : List<Carte>
+            + tirerCarte() : Optional<Carte>
+            + ajouterCarte(carte: Carte) : void
+            + toString() : String
+        }
+
+        class Deck {
+            - _deck : List<Carte>
+            + Deck()
+            + getDeck() : List<Carte>
+            + getNombreCartes() : int
+            + getCarte(i: Integer) : Carte
+            + ajouterCarte(carte: Carte) : void
+            + retirerCarte(carte: Carte) : void
+        }
+    }
+
+    package affichage {
+        class DeroulePartie {
+            + demanderSacrifice(coutSang: int, plateau: Plateau, joueur: Joueur) : void
+        }
+    }
 }
-class Joueur {
-    - _compteurOs : Integer
-    + <<create>> Joueur()
-    + getCompteurOs() : Integer
-    + getMain() : Main
-    + getPioche() : Pioche
-    + getScore() : Balance
-    + piocher(pioche : Pioche)
-    + placerCarte(carte : Carte, position : Integer, plateau : Plateau)
-    + afficherMain()
-    + sacrifierCarte(carte : Carte, plateau : Plateau)
-}
-class Adversaire {
-    + <<create>> Adversaire()
-}
-Joueur <|-- Adversaire
-class Pioche {
-    - _cartes : List<Carte>
-    + <<create>> Pioche()
-    + getPioche() : List<Carte>
-    + tirerCarte() : Carte
-    + ajouterCarte(carte : Carte)
-}
-class Deck {
-    + <<create>> Deck()
-    + getCartes() : Carte[]
-    + ajouterCarte(carte : Carte)
-    + retirerCarte(carte : Carte)
-}
-class Partie {
-    - _balanceScore : Integer
-    + <<create>> Partie(joueur : Joueur, adversaire : Adversaire)
-    + getBalanceScore() : Integer
-    + getJoueur() : Joueur
-    + getAdversaire() : Adversaire
-    + getPlateau() : Plateau
-    + demarrerPartie()
-    + jouerTour()
-    + verifierConditionVictoire() : Boolean
-}
-class Jeu {
-    - _partiesGagnees : Integer
-    + <<create>> Jeu()
-    + getPartiesGagnees() : Integer
-    + getPartie() : Partie
-    + lancerJeu()
-}
-class Balance {
-    - _score : Integer
-    + <<create>> Balance()
-    + getScore() : Integer
-}
-Joueur *--> "1 \n -_main" Deck : possède
-Joueur *--> "1\n -_pioche" Pioche : possède
-Joueur *--> "1 \n -_score" Balance : possède
-Jeu *--> "3 \n -_partie" Partie : contient
-Partie *--> "1 \n -_plateau" Plateau : gère
-Partie *--> "1 \n -_joueur" Joueur
-Partie *--> "1 \n -_adversaire" Adversaire
-Plateau o--> "0..12" Carte : contient
+
+' Composition (contient et gère le cycle de vie)
+Jeu "1" *-down-> "1" Partie : _partie
+Partie "1" *-down-> "1" Plateau : _plateau
+Joueur "1" *-right-> "1" Deck : m_main
+Joueur "1" *-right-> "1" Pioche : m_pioche
+
+' Associations (utilise mais ne possède pas)
+Partie "1" o-right-> "1" Joueur : _joueur
+Partie "1" o-right-> "1" Adversaire : _adversaire
+Partie "1" o-down-> "1" DeroulePartie : _partieAffichage
+
+' Plateau contient des cartes
+Plateau "1" o-down-> "0..4" Carte : _ligneJoueur
+Plateau "1" o-down-> "0..4" Carte : _ligneAdversaire
+Plateau "1" o-down-> "0..4" Carte : _ligneAnnonce
+
+' Pioche contient des cartes
+Pioche "1" o-right-> "0..15" Carte : m_pioche
+Deck "1" o-right-> "0..*" Carte : _deck
+
+' Héritage
+Carte <|-down-> Animal
+Carte <|-down-> Obstacle
+Animal <|-down-> Chat
+Animal <|-down-> Corbeau
+Animal <|-down-> Coyote
+Animal <|-down-> Ecureuil
+Animal <|-down-> Elan
+Animal <|-down-> Grizzly
+Animal <|-down-> Hermine
+Animal <|-down-> Loup
+Animal <|-down-> Louveteau
+Animal <|-down-> Moineau
+Animal <|-down- Porcepic
+Animal <|-down-> Punaise
+Animal <|-down-> Vipere
+Obstacle <|-down-> Rocher
+Obstacle <|-down-> Sapin
+
+' Interface
+Carte ..|> Pouvoir
+
 @enduml

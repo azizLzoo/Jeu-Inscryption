@@ -14,7 +14,7 @@ public class Partie {
     private Joueur _joueur;
     private Adversaire _adversaire;
     private Plateau _plateau;
-    private DeroulePartie partieAffichage;
+    private DeroulePartie _partieAffichage;
 
 
     public Partie(Joueur joueur, Adversaire adversaire) {
@@ -22,6 +22,7 @@ public class Partie {
         this._adversaire = adversaire;
         this._plateau = new Plateau();
         this._score = 0;
+        this._partieAffichage = new DeroulePartie();
     }
     public int getBalanceScore() {
         return _score;
@@ -117,7 +118,7 @@ public class Partie {
             return false;
         }
 
-        partieAffichage.demanderSacrifice(coutSang, plateau, _joueur);
+        _partieAffichage.demanderSacrifice(coutSang, plateau, _joueur);
 
 
         return true;

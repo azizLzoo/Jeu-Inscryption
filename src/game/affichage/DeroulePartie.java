@@ -8,6 +8,7 @@ import java.util.Scanner;
 
 public class DeroulePartie {
 
+    public DeroulePartie() {}
     public void demanderSacrifice(int coutSang, Plateau plateau, Joueur joueur) {
         System.out.println("Choisissez " + coutSang + " créature(s) à sacrifier :");
         plateau.afficherPlateau();
