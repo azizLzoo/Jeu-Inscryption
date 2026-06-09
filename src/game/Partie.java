@@ -93,7 +93,7 @@ public class Partie {
         return txt;
     }
 
-    private void attaquer(Carte[] ligneAttaquant, Carte[] ligneCible) {
+    public void attaquer(Carte[] ligneAttaquant, Carte[] ligneCible) {
         for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
             Carte carte = ligneAttaquant[i];
             if (carte != null) {
@@ -108,7 +108,7 @@ public class Partie {
         _plateau.nettoyerMortes();
     }
 
-    private boolean sacrificesDispo(int coutSang, Plateau plateau) {
+    public boolean sacrificesDispo(int coutSang, Plateau plateau) {
         int cartesDisponibles = 0;
         for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
             if (plateau.getCarteJoueur(i) != null) cartesDisponibles++;
