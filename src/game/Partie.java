@@ -93,19 +93,29 @@ public class Partie {
         return txt;
     }
 
-    public void attaquer(Carte[] ligneAttaquant, Carte[] ligneCible) {
+    public String attaquer(Carte[] ligneAttaquant, Carte[] ligneCible, boolean estJoueur) {
+        String str = "";
         for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
             Carte carte = ligneAttaquant[i];
             if (carte != null) {
                 int degat = carte.getPuissanceAttaque();
                 if (carte.estVolant() || ligneCible[i] == null) {
-                    _joueur.gagnerPoint(degat);
+                    if (estJoueur) {
+                        _joueur.gagnerPoint(degat);
+                        str += "Vous infligez " + degat + " à l'adversaire\n";
+                    } else {
+                        _joueur.gagnerPoint(-degat); // score diminue
+                        str += "L'adversaire inflige " + degat + " directement !\n";
+                    }
                 } else {
                     ligneCible[i].recevoirDegats(degat);
+                    str += (estJoueur ? "Vous infligez " : "L'adversaire inflige ")
+                            + degat + " à " + ligneCible[i].getNom() + "\n";
                 }
             }
         }
         _plateau.nettoyerMortes();
+        return str;
     }
 
     public boolean sacrificesDispo(int coutSang, Plateau plateau) {
@@ -113,14 +123,10 @@ public class Partie {
         for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
             if (plateau.getCarteJoueur(i) != null) cartesDisponibles++;
         }
-
         if (cartesDisponibles < coutSang) {
             return false;
         }
-
         _partieAffichage.demanderSacrifice(coutSang, plateau, _joueur);
-
-
         return true;
     }
 

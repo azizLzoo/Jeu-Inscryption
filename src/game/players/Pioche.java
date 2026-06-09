@@ -17,6 +17,7 @@ public class Pioche {
     }
 
     public void initialiserPiocheDeDepart() {
+        m_pioche.clear();
         List<Carte> cartesRares = new ArrayList<>();
         cartesRares.add(new Hermine());
         cartesRares.add(new Louveteau());

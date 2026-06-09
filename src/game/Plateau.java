@@ -38,7 +38,7 @@ public class Plateau {
         return _ligneAdversaire[position] == null;
     }
 
-    public void placerCarteJoueur(Carte carte, int position) {
+    public void placerCarteJoueur(Carte carte, int position){
         if (position < 0 || position >= NB_EMPLACEMENTS) {
             System.out.println("Position invalide.");
             return;
@@ -90,21 +90,58 @@ public class Plateau {
     }
 
     public void afficherPlateau() {
-        System.out.println("Ligne annonce  : " + ligneToString(_ligneAnnonce));
-        System.out.println("Ligne adversaire: " + ligneToString(_ligneAdversaire));
-        System.out.println("Ligne joueur   : " + ligneToString(_ligneJoueur));
+        System.out.println(construireLigne(_ligneAnnonce));
+        System.out.println("   A1              A2                 A3               A4   ");
+        System.out.println("   ||              ||                  ||              ||   ");
+        System.out.println("   \\/              \\/                  \\/              \\/   ");
+        System.out.println(construireLigne(_ligneAdversaire));
+        System.out.println(construireLigne(_ligneJoueur));
+        System.out.println("   B1                B2                B3             B4   ");
     }
 
-    private String ligneToString(Carte[] ligne) {
-        StringBuilder sb = new StringBuilder();
+    private String construireLigne(Carte[] ligne) {
+        StringBuilder haut    = new StringBuilder();
+        StringBuilder nom     = new StringBuilder();
+        StringBuilder sep     = new StringBuilder();
+        StringBuilder pv      = new StringBuilder();
+        StringBuilder att     = new StringBuilder();
+        StringBuilder volant  = new StringBuilder();
+        StringBuilder bas     = new StringBuilder();
+
         for (int i = 0; i < NB_EMPLACEMENTS; i++) {
-            if (ligne[i] == null) {
-                sb.append("[ vide ] ");
+            Carte c = ligne[i];
+            if (c == null) {
+                haut.append("  *************  ");
+                nom.append("  *           *  ");
+                sep.append("  *           *  ");
+                pv.append("  *           *  ");
+                att.append("  *           *  ");
+                volant.append("  *           *  ");
+                bas.append("  *************  ");
             } else {
-                sb.append("[").append(ligne[i].getNom()).append(" PV:").append(ligne[i].getVie()).append("] ");
+                boolean estAnimal = c instanceof cartes.animaux.Animal;
+                cartes.animaux.Animal a = estAnimal ? (cartes.animaux.Animal) c : null;
+
+                haut.append("  *-----------*  ");
+                nom.append("  | ").append(String.format("%-10s", c.getNom())).append("|  ");
+                sep.append("  |-----------|  ");
+                pv.append("  | PV: ").append(String.format("%-6s", c.getVie())).append("|  ");
+
+                if (estAnimal) {
+                    att.append("  | Att: ").append(String.format("%-5s", a.getPuissanceAttaque())).append("|  ");
+                    volant.append(a.estVolant()
+                            ? "  | Volant    |  "
+                            : "  |           |  ");
+                } else {
+                    att.append("  |           |  ");
+                    volant.append("  |           |  ");
+                }
+                bas.append("  *-----------*  ");
             }
         }
-        return sb.toString();
+
+        return haut + "\n" + nom + "\n" + sep + "\n"
+                + pv + "\n" + att + "\n" + volant + "\n" + bas;
     }
 
 

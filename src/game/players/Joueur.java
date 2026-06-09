@@ -1,18 +1,18 @@
 package game.players;
 
 import cartes.Carte;
+import cartes.animaux.Animal;
+
 import java.util.Optional;
 
 public class Joueur {
-    // Règle 15 : Uniformisation du préfixe m_ pour l'encapsulation forte
-    // Règle (CM2.1 Références) : Utilisation des types primitifs 'int' au lieu de 'Integer'
+
     private int m_compteurOs;
     private int m_score;
-    private final Deck m_main;
+    private Deck m_main;
     private final Pioche m_pioche;
 
     public Joueur() {
-        // Règle 15 : Tous les attributs sont proprement initialisés dans le constructeur
         this.m_compteurOs = 0;
         this.m_main = new Deck();
         this.m_pioche = new Pioche();
@@ -51,11 +51,22 @@ public class Joueur {
     public String afficherMain() {
         String main ="";
         for(int i=0; i<m_main.getDeck() .size(); i++) {
-            main += "Carte " + (i+1) + " : " + getCarte(i).getNom() + System.lineSeparator();
-        }
+            main += String.format("Carte %d : %s [PV: %d] [Attaque : %d] [Sacrifice : %d \n",
+                    (i + 1),
+                    getCarte(i).getNom(),
+                    getCarte(i).getVie(),
+                    getCarte(i).getPuissanceAttaque(),
+                    getCarte(i).getSacrifice()
+            );}
         return main;
     }
 
+    public void reinitialiser() {
+        m_score = 0;
+        m_compteurOs = 0;
+        m_main = new Deck();
+        m_pioche.initialiserPiocheDeDepart();
+    }
 
 
     public void gagnerOs(int quantite) {
@@ -66,7 +77,6 @@ public class Joueur {
         return m_compteurOs;
     }
 
-    // Règle 16 : Obligation de définir toString() pour chaque classe
     @Override
     public String toString() {
         return "Joueur [Score: " + m_score + ", Os: " + m_compteurOs + ", Cartes en main: " + m_main.getNombreCartes() + "]";

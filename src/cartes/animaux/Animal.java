@@ -20,6 +20,10 @@ public class Animal extends Carte{
         return _attaque;
     }
 
+    @Override
+    public int getSacrifice() {
+         return _sang;
+    }
     public int getSang() {
         return _sang;
     }

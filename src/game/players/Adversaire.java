@@ -13,9 +13,9 @@ public class Adversaire extends Joueur {
     private void initialiserPiocheAdversaire() {
         // toujours les mêmes cartes dans le même ordre
         getPioche().ajouterCarte(new Hermine());
-        getPioche().ajouterCarte(new Louveteau());
         getPioche().ajouterCarte(new Ecureuil());
-        getPioche().ajouterCarte(new Corbeau());
+        getPioche().ajouterCarte(new Louveteau())   ;
+        getPioche().ajouterCarte(new Ecureuil());
         getPioche().ajouterCarte(new Hermine());
         getPioche().ajouterCarte(new Ecureuil());
         getPioche().ajouterCarte(new Grizzly());
@@ -24,14 +24,13 @@ public class Adversaire extends Joueur {
         getPioche().ajouterCarte(new Loup());
     }
 
-    /**
-     * L'adversaire joue son tour :
-     * - pioche une carte
-     * - place ses cartes dans l'ordre des positions disponibles
-     * - annonce ses prochaines cartes
-     */
+    @Override
+    public void reinitialiser() {
+        super.reinitialiser();
+        initialiserPiocheAdversaire(); // remet ses cartes fixes
+    }
+
     public void jouerTour(Plateau plateau) {
-        // Piocher
         piocher();
 
         // Placer les cartes dans l'ordre des positions libres

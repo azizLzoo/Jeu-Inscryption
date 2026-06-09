@@ -10,22 +10,19 @@ import java.util.Scanner;
 
 public class DeroulePartie {
 
-    private Scanner scanner = new Scanner(System.in);
+    private Scanner _scanner = new Scanner(System.in);
 
     public void jouerTour(Partie partie) {
         Joueur joueur = partie.getJoueur();
         Plateau plateau = partie.getPlateau();
-
-        // Pioche automatique d'une carte en début de tour
-        joueur.piocher();
+        Integer nbPioche = 0;
 
         boolean tourTermine = false;
         while (!tourTermine) {
             // Affichage de l'état du jeu
             afficherEtat(partie);
-
             System.out.print("$ ");
-            String saisie = scanner.nextLine().trim();
+            String saisie = _scanner.nextLine().trim();
             String[] mots = saisie.split(" ");
             String commande = mots[0].toLowerCase();
 
@@ -35,11 +32,17 @@ public class DeroulePartie {
                     break;
 
                 case "piocher":
-                    Optional<Carte> carte = joueur.piocher();
-                    if (carte.isEmpty()) {
-                        System.out.println("Erreur : la pioche est vide !");
-                    } else {
-                        System.out.println("Vous piochez : " + carte.get().getNom());
+                    if(nbPioche < 1) {
+                        Optional<Carte> carte = joueur.piocher();
+                        if (carte.isEmpty()) {
+                            System.out.println("Erreur : la pioche est vide !");
+                        } else {
+                            System.out.println("Vous piochez : " + carte.get().getNom());
+                            nbPioche++;
+                        }
+                    }
+                    else {
+                        System.out.println("Erreur : vous ne pouvez piocher qu'une seule fois par tour !");
                     }
                     break;
 
@@ -61,13 +64,10 @@ public class DeroulePartie {
 
         // Attaque en fin de tour
         System.out.println("\n--- Attaque du joueur ---");
-        partie.attaquer(plateau.get_ligneJoueur(), plateau.get_ligneAdversaire());
+        System.out.println(partie.attaquer(plateau.get_ligneJoueur(), plateau.get_ligneAdversaire(), true));
     }
 
-    /**
-     * Traite la commande "placer <numeroCarte> <position>".
-     * Position attendue : A1-A4 (adversaire) ou B1-B4 (joueur).
-     */
+
     private void traiterPlacement(String numeroStr, String positionStr, Partie partie) {
         Joueur joueur = partie.getJoueur();
         Plateau plateau = partie.getPlateau();
@@ -105,10 +105,7 @@ public class DeroulePartie {
         }
     }
 
-    /**
-     * Convertit une position textuelle (B1-B4) en index (0-3).
-     * Retourne -1 si invalide.
-     */
+
     private int convertirPosition(String pos) {
         if (pos == null || pos.length() != 2) return -1;
         char ligne = Character.toUpperCase(pos.charAt(0));
@@ -121,9 +118,6 @@ public class DeroulePartie {
         return col - '1'; // '1' → 0, '2' → 1, etc.
     }
 
-    /**
-     * Affiche l'état complet du jeu : plateau, main, pioche, actions possibles.
-     */
     private void afficherEtat(Partie partie) {
         System.out.println("\n");
         partie.getPlateau().afficherPlateau();
@@ -138,16 +132,14 @@ public class DeroulePartie {
         System.out.println("  Exemple : placer 2 B1");
     }
 
-    /**
-     * Gère les sacrifices demandés lors du placement d'une carte avec coût en sang.
-     */
+
     public void demanderSacrifice(int coutSang, Plateau plateau, Joueur joueur) {
         System.out.println("Choisissez " + coutSang + " créature(s) à sacrifier :");
         plateau.afficherPlateau();
         int sacrificesEffectues = 0;
         while (sacrificesEffectues < coutSang) {
             System.out.print("Position de la créature à sacrifier (B1-B4) : ");
-            String saisie = scanner.nextLine().trim();
+            String saisie = _scanner.nextLine().trim();
             int pos = convertirPosition(saisie);
             if (pos == -1) {
                 System.out.println("Position invalide, réessayez.");

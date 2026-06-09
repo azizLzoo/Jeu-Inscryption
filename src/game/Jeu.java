@@ -78,6 +78,8 @@ public class Jeu {
 
     //erturn true si le joueur gagne
     private boolean jouerPartie(Partie partie, int numeroPartie) {
+        _joueur.reinitialiser();
+        _adversaire.reinitialiser();
         partie.demarrerPartie();
         int numeroTour = 1;
 
@@ -94,10 +96,11 @@ public class Jeu {
             if (!partie.partieFinie()) {
                 System.out.println("\n--- Tour de l'adversaire ---");
                 _adversaire.jouerTour(partie.getPlateau());
-                partie.attaquer(
+                System.out.println(partie.attaquer(
                         partie.getPlateau().get_ligneAdversaire(),
-                        partie.getPlateau().get_ligneJoueur()
-                );
+                        partie.getPlateau().get_ligneJoueur(),
+                        false  // ← ajouter ça
+                ));
                 System.out.println("Score après le tour adverse : " + partie.getBalanceScore());
             }
 

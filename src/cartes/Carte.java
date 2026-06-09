@@ -35,27 +35,15 @@ public class Carte {
         return this._vie <= 0;
     }
 
-    public String afficherCarte(){
-        String carte= "";
-        carte += "Pioche\n";
-        carte += "*-----------*\n";
-        carte += "|           |\n";
-        carte += "|           |\n";
-        carte += "|   " + _nom +"     |\n";
-        carte += "|    "+_vie+"       |\n";
-        carte += "|           |\n";
-        carte += "*-----------*\n";
+    public int getSacrifice() {
+        return 0;
+    }
 
-        return carte ;
-    };
 
     public boolean estVolant() {
         return false;
     }
 
-    public String toString() {
-        return afficherCarte();
-    }
 
     public void subirEffetPuant() {
 

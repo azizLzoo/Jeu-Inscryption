@@ -19,7 +19,7 @@ public class Deck {
     }
     public int getNombreCartes() {return _deck.size();}
     public Carte getCarte(Integer i) {
-        return new Carte(_deck.get(i));
+        return _deck.get(i);
     }
 
     public void ajouterCarte(Carte carte) {
