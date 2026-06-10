@@ -43,4 +43,20 @@ public class CarteTest {
         assertEquals(l.getNom(), copie.getNom());
         assertEquals(l.getVie(), copie.getVie());
     }
+    @Test
+    public void testPouvoirPunaiseReduitAttaqueEnnemi() {
+        // Arrange : Une punaise face à un Loup (3 ATK de base)
+        Plateau plateau = new Plateau();
+        Punaise punaise = new Punaise();
+        Loup loupAdverse = new Loup();
+
+        plateau.placerCarteJoueur(punaise, 0);
+        plateau.placerCarteAdversaire(loupAdverse, 0);
+
+        // Act : Déclenchement du pouvoir Puant
+        punaise.activerPouvoir(plateau, 0, true);
+
+        // Assert : L'attaque du loup doit être descendue à 2
+        assertEquals(2, loupAdverse.getPuissanceAttaque());
+    }
 }
