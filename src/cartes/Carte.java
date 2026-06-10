@@ -82,5 +82,9 @@ public class Carte {
         return false;
     }
 
+    public String getNomPouvoir() {
+        return "";
+    }
+
 
 }

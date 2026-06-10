@@ -27,4 +27,9 @@ public class Chat extends Animal implements Pouvoir {
     public String toString() {
         return super.toString() + " | Pouvoir: " + getNomPouvoir();
     }
+
+    @Override
+    public boolean appliquerNombreusesVies() {
+        return true;
+    }
 }
