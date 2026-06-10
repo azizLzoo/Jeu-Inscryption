@@ -51,4 +51,38 @@ public class Carte {
 
     }
 
+    public void subirContactMortel() {
+
+    }
+
+    public int getSang() {
+        return 0;
+    }
+
+
+    public boolean subirPiquesPointues() {
+        return false;
+    }
+
+    public boolean appliquerContactMortel() {
+        return false;
+    }
+
+    public boolean appliquerCoureur() {
+        return false;
+    }
+
+    public int getOs() {
+        return 0;
+    }
+
+    public boolean appliquerCroissance() {
+        return false;
+    }
+
+    public boolean appliquerNombreusesVies() {
+        return false;
+    }
+
+
 }

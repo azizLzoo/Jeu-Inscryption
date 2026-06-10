@@ -1,29 +1,31 @@
 package game;
 
 import cartes.Carte;
+import cartes.Pouvoir;
 import cartes.animaux.Animal;
 import game.affichage.DeroulePartie;
 import game.players.Joueur;
 import game.players.Adversaire;
 import game.players.*;
 
-import java.util.Scanner;
-
 public class Partie {
-    private Integer _score;
+    private int _score;
     private Joueur _joueur;
     private Adversaire _adversaire;
     private Plateau _plateau;
     private DeroulePartie _partieAffichage;
-
+    private static final int MAX_TOURS = 20;
+    private int _tourActuel;
 
     public Partie(Joueur joueur, Adversaire adversaire) {
-        this._joueur = joueur;
-        this._adversaire = adversaire;
-        this._plateau = new Plateau();
-        this._score = 0;
-        this._partieAffichage = new DeroulePartie();
+        _joueur = joueur;
+        _adversaire = adversaire;
+        _plateau = new Plateau();
+        _score = 0;
+        _tourActuel = 0;
+        _partieAffichage = new DeroulePartie();
     }
+
     public int getBalanceScore() {
         return _score;
     }
@@ -41,55 +43,58 @@ public class Partie {
     }
 
     public void demarrerPartie() {
-       Pioche pioche = _joueur.getPioche();
-       _joueur.piocher();
-       _joueur.piocher();
-       _joueur.piocher();
-       _joueur.piocher();
-
-
+        _joueur.piocher();
+        _joueur.piocher();
+        _joueur.piocher();
+        _joueur.piocher();
     }
 
-    public String placerCarte(Carte carte, Integer position, Plateau plateau) throws Exception{
+    public void activerCroissance() {
+        Carte[] ligneJoueur = _plateau.get_ligneJoueur();
+        Carte[] ligneAdversaire = _plateau.get_ligneAdversaire();
+
+        for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
+            if (ligneJoueur[i] != null && ligneJoueur[i].appliquerCroissance()) {
+                ((Pouvoir) ligneJoueur[i]).activerPouvoir(_plateau, i, true);
+            }
+            if (ligneAdversaire[i] != null && ligneAdversaire[i].appliquerCroissance()) {
+                ((Pouvoir) ligneAdversaire[i]).activerPouvoir(_plateau, i, false);
+            }
+        }
+    }
+
+    public String placerCarte(Carte carte, int position, Plateau plateau) throws Exception {
         String txt = "";
         if (!plateau.emplacementLibreJoueur(position)) {
             throw new Exception("Emplacement occupé ! Choisissez une autre position.");
         }
         Deck main = _joueur.getMain();
-        Integer compteurOs = _joueur.getCompteurOs();
-        if (!(carte instanceof Animal)) {
-            plateau.placerCarteJoueur(carte, position);
-            main.retirerCarte(carte);
-            return txt;
-        }
+        int compteurOs = _joueur.getCompteurOs();
 
-        Animal animal = (Animal) carte;
-        int coutSang = animal.getSang();
-        int coutOs   = animal.getOs();
+        int coutSang = carte.getSang();
+        int coutOs = carte.getOs();
 
         if (coutOs > 0) {
             if (compteurOs < coutOs) {
                 throw new Exception("Pas assez d'os ! (besoin : " + coutOs + ", dispo : " + compteurOs + ")");
-
             }
-            compteurOs -= coutOs;
-            txt+="Vous dépensez " + coutOs + " os. Os restants : " + compteurOs.toString() + "\n";
+            _joueur.depenseOs(coutOs);
+            txt += "Vous dépensez " + coutOs + " os. Os restants : " + _joueur.getCompteurOs() + "\n";
         }
 
         if (coutSang > 0) {
             if (!sacrificesDispo(coutSang, plateau)) {
                 if (coutOs > 0) {
-                    compteurOs += coutOs;
-                    throw new Exception("Action annulée, sacrifices insuffisants. Os remboursés : " + compteurOs);
+                    _joueur.gagnerOs(coutOs);
+                    throw new Exception("Action annulée, sacrifices insuffisants. Os remboursés : " + _joueur.getCompteurOs());
                 }
-                throw new Exception("Action annulée, sacrifices insuffisants.") ;
+                throw new Exception("Action annulée, sacrifices insuffisants.");
             }
         }
 
-
         plateau.placerCarteJoueur(carte, position);
         main.retirerCarte(carte);
-        txt+= carte.getNom() + " placé en position " + position + ".\n";
+        txt += carte.getNom() + " placé en position " + (position + 1) + ".\n";
         return txt;
     }
 
@@ -99,18 +104,43 @@ public class Partie {
             Carte carte = ligneAttaquant[i];
             if (carte != null) {
                 int degat = carte.getPuissanceAttaque();
+
                 if (carte.estVolant() || ligneCible[i] == null) {
                     if (estJoueur) {
                         _joueur.gagnerPoint(degat);
                         str += "Vous infligez " + degat + " à l'adversaire\n";
                     } else {
-                        _joueur.gagnerPoint(-degat); // score diminue
+                        _joueur.gagnerPoint(-degat);
                         str += "L'adversaire inflige " + degat + " directement !\n";
                     }
                 } else {
+                    // Piques Pointues : riposte avant l'attaque
+                    if (ligneCible[i].subirPiquesPointues()) {
+                        carte.recevoirDegats(1);
+                        str += ligneCible[i].getNom() + " riposte avec Piques Pointues ! 1 dégât à "
+                                + carte.getNom() + "\n";
+                    }
+
+                    // Puant : réduit l'attaque de la carte en face
+                    ligneCible[i].subirEffetPuant();
+
+                    // Attaque normale
                     ligneCible[i].recevoirDegats(degat);
                     str += (estJoueur ? "Vous infligez " : "L'adversaire inflige ")
                             + degat + " à " + ligneCible[i].getNom() + "\n";
+
+                    // Contact Mortel
+                    if (carte.appliquerContactMortel()) {
+                        ligneCible[i].subirContactMortel();
+                        str += carte.getNom() + " applique Contact Mortel ! "
+                                + ligneCible[i].getNom() + " meurt instantanément !\n";
+                    }
+                }
+
+                // Coureur : se déplace après attaque
+                if (carte.appliquerCoureur()) {
+                    ((Pouvoir) carte).activerPouvoir(_plateau, i, estJoueur);
+                    str += carte.getNom() + " se déplace après son attaque !\n";
                 }
             }
         }
@@ -131,19 +161,26 @@ public class Partie {
     }
 
     public boolean verifierVictoire() {
-        if(_joueur.getScore() >= 5) {
-            return true;
-        }
-        return false;
+        return _joueur.getScore() >= 5;
     }
 
     public boolean partieFinie() {
-        if(verifierVictoire() == true) {
+        if (_tourActuel >= MAX_TOURS) {
             return true;
         }
-        if(_joueur.getScore() == -5) {
-            return true;
-        }
-        return false;
+        return verifierVictoire() || _joueur.getScore() <= -5;
+    }
+
+    public void incrementerTour() {
+        _tourActuel++;
+    }
+
+    public int getTourActuel() {
+        return _tourActuel;
+    }
+
+    @Override
+    public String toString() {
+        return "Partie | Tour: " + _tourActuel + " | Score: " + _score + "\n" + _plateau.toString();
     }
 }

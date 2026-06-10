@@ -1,6 +1,7 @@
 package game.players;
 
 import cartes.animaux.*;
+import cartes.Carte;
 import game.Plateau;
 
 public class Adversaire extends Joueur {
@@ -11,10 +12,9 @@ public class Adversaire extends Joueur {
     }
 
     private void initialiserPiocheAdversaire() {
-        // toujours les mêmes cartes dans le même ordre
         getPioche().ajouterCarte(new Hermine());
         getPioche().ajouterCarte(new Ecureuil());
-        getPioche().ajouterCarte(new Louveteau())   ;
+        getPioche().ajouterCarte(new Louveteau());
         getPioche().ajouterCarte(new Ecureuil());
         getPioche().ajouterCarte(new Hermine());
         getPioche().ajouterCarte(new Ecureuil());
@@ -27,28 +27,48 @@ public class Adversaire extends Joueur {
     @Override
     public void reinitialiser() {
         super.reinitialiser();
-        initialiserPiocheAdversaire(); // remet ses cartes fixes
+        initialiserPiocheAdversaire();
     }
 
     public void jouerTour(Plateau plateau) {
         piocher();
+        placerCartesStrategiquement(plateau);
+    }
 
-        // Placer les cartes dans l'ordre des positions libres
-        for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
-            if (plateau.emplacementLibreAdversaire(i) && getMain().getNombreCartes() > 0) {
-                plateau.placerCarteAdversaire(getMain().getCarte(0), i);
-                getMain().retirerCarte(getMain().getCarte(0));
+    private void placerCartesStrategiquement(Plateau plateau) {
+        for (int i = 0; i < getMain().getNombreCartes(); i++) {
+            Carte carte = getMain().getCarte(i);
+            int meilleurePosition = trouverMeilleurePosition(carte, plateau);
+            if (meilleurePosition != -1) {
+                plateau.placerCarteAdversaire(carte, meilleurePosition);
+                getMain().retirerCarte(carte);
+                i--;
             }
         }
     }
 
+    private int trouverMeilleurePosition(Carte carte, Plateau plateau) {
+        // Priorité 1 : placer en face d'une carte joueur pour bloquer
+        for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
+            if (plateau.emplacementLibreAdversaire(i)
+                    && plateau.getCarteJoueur(i) != null) {
+                return i;
+            }
+        }
+        // Priorité 2 : placer sur un emplacement libre face à un vide
+        // pour attaquer directement le score
+        for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
+            if (plateau.emplacementLibreAdversaire(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
 
     public void annoncerProchainTour(Plateau plateau) {
-        // Efface les annonces précédentes
         for (int i = 0; i < Plateau.NB_EMPLACEMENTS; i++) {
             plateau.placerCarteAnnonce(null, i);
         }
-        // Annonce les cartes disponibles dans la main
         for (int i = 0; i < Plateau.NB_EMPLACEMENTS && i < getMain().getNombreCartes(); i++) {
             plateau.placerCarteAnnonce(getMain().getCarte(i), i);
         }

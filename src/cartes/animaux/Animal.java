@@ -54,4 +54,8 @@ public class Animal extends Carte{
             _attaque = 0;
         }
     }
+    @Override
+    public void subirContactMortel() {
+        setVie(0);
+    }
 }
