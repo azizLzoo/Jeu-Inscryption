@@ -1,6 +1,7 @@
 package game.affichage;
 
 import cartes.Carte;
+import cartes.Pouvoir;
 import game.Partie;
 import java.util.Optional;
 import game.Plateau;
@@ -15,11 +16,10 @@ public class DeroulePartie {
     public void jouerTour(Partie partie) {
         Joueur joueur = partie.getJoueur();
         Plateau plateau = partie.getPlateau();
-        Integer nbPioche = 0;
+        int nbPioche = 0;
 
         boolean tourTermine = false;
         while (!tourTermine) {
-            // Affichage de l'état du jeu
             afficherEtat(partie);
             System.out.print("$ ");
             String saisie = _scanner.nextLine().trim();
@@ -32,7 +32,7 @@ public class DeroulePartie {
                     break;
 
                 case "piocher":
-                    if(nbPioche < 1) {
+                    if (nbPioche < 1) {
                         Optional<Carte> carte = joueur.piocher();
                         if (carte.isEmpty()) {
                             System.out.println("Erreur : la pioche est vide !");
@@ -40,8 +40,7 @@ public class DeroulePartie {
                             System.out.println("Vous piochez : " + carte.get().getNom());
                             nbPioche++;
                         }
-                    }
-                    else {
+                    } else {
                         System.out.println("Erreur : vous ne pouvez piocher qu'une seule fois par tour !");
                     }
                     break;
@@ -67,12 +66,10 @@ public class DeroulePartie {
         System.out.println(partie.attaquer(plateau.get_ligneJoueur(), plateau.get_ligneAdversaire(), true));
     }
 
-
     private void traiterPlacement(String numeroStr, String positionStr, Partie partie) {
         Joueur joueur = partie.getJoueur();
         Plateau plateau = partie.getPlateau();
 
-        // Vérifier que le numéro de carte est un entier
         int numeroCarte;
         try {
             numeroCarte = Integer.parseInt(numeroStr);
@@ -81,22 +78,46 @@ public class DeroulePartie {
             return;
         }
 
-        // Vérifier que la carte existe dans la main
         if (numeroCarte < 1 || numeroCarte > joueur.getMain().getNombreCartes()) {
             System.out.println("Erreur : numéro de carte invalide. Vous avez "
                     + joueur.getMain().getNombreCartes() + " carte(s) en main.");
             return;
         }
 
-        // Convertir la position (B1 → index 0, B2 → index 1, etc.)
         int index = convertirPosition(positionStr);
         if (index == -1) {
             System.out.println("Erreur : position invalide. Format attendu : B1, B2, B3 ou B4.");
             return;
         }
 
-        // Placer la carte
         Carte carte = joueur.getCarte(numeroCarte - 1);
+
+        if (!plateau.emplacementLibreJoueur(index)) {
+            int coutSang = carte.getSang();
+            if (coutSang == 0) {
+                System.out.println("Erreur : emplacement occupé. Choisissez une autre position.");
+                return;
+            }
+            System.out.println("Emplacement occupé ! Voulez-vous sacrifier la carte en B"
+                    + (index + 1) + " pour la remplacer ? (oui/non)");
+            String reponse = _scanner.nextLine().trim().toLowerCase();
+            if (!reponse.equals("oui")) {
+                System.out.println("Placement annulé.");
+                return;
+            }
+            Carte sacrifiee = plateau.getCarteJoueur(index);
+
+            // Nombreuses Vies : le Chat reste sur le plateau
+            if (sacrifiee.appliquerNombreusesVies()) {
+                ((Pouvoir) sacrifiee).activerPouvoir(plateau, index, true);
+                System.out.println(sacrifiee.getNom() + " a Nombreuses Vies, il reste sur le plateau !");
+            } else {
+                plateau.retirerCarteJoueur(index);
+            }
+            joueur.gagnerOs(1);
+            System.out.println(sacrifiee.getNom() + " sacrifié ! +1 os.");
+        }
+
         try {
             String resultat = partie.placerCarte(carte, index, plateau);
             if (!resultat.isEmpty()) System.out.println(resultat);
@@ -105,17 +126,16 @@ public class DeroulePartie {
         }
     }
 
-
     private int convertirPosition(String pos) {
         if (pos == null || pos.length() != 2) return -1;
         char ligne = Character.toUpperCase(pos.charAt(0));
-        char col   = pos.charAt(1);
+        char col = pos.charAt(1);
         if (ligne != 'B') {
             System.out.println("Erreur : vous ne pouvez placer des cartes que sur la ligne B.");
             return -1;
         }
         if (col < '1' || col > '4') return -1;
-        return col - '1'; // '1' → 0, '2' → 1, etc.
+        return col - '1';
     }
 
     private void afficherEtat(Partie partie) {
@@ -131,7 +151,6 @@ public class DeroulePartie {
         System.out.println("  [placer <numero carte> <position>] Placer une carte sur le plateau");
         System.out.println("  Exemple : placer 2 B1");
     }
-
 
     public void demanderSacrifice(int coutSang, Plateau plateau, Joueur joueur) {
         System.out.println("Choisissez " + coutSang + " créature(s) à sacrifier :");
@@ -150,7 +169,15 @@ public class DeroulePartie {
                 System.out.println("Aucune créature à cette position, réessayez.");
                 continue;
             }
-            plateau.retirerCarteJoueur(pos);
+
+            // Nombreuses Vies : le Chat reste sur le plateau
+            if (cible.appliquerNombreusesVies()) {
+                ((Pouvoir) cible).activerPouvoir(plateau, pos, true);
+                System.out.println(cible.getNom() + " a Nombreuses Vies, il reste sur le plateau !");
+            } else {
+                plateau.retirerCarteJoueur(pos);
+            }
+
             joueur.gagnerOs(1);
             System.out.println(cible.getNom() + " sacrifié ! +1 os.");
             sacrificesEffectues++;

@@ -36,4 +36,9 @@ public class Louveteau extends Animal implements Pouvoir {
     public String toString() {
         return super.toString() + " | Pouvoir: " + getNomPouvoir();
     }
+
+    @Override
+    public boolean appliquerCroissance() {
+        return true;
+    }
 }

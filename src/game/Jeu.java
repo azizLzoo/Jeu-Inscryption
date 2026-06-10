@@ -55,20 +55,17 @@ public class Jeu {
                         + partiesAdversaire + " défaite(s))\n");
             }
 
-            // Fin de la 2ème partie : choix d'une nouvelle carte
             if (numeroPartie == 2) {
                 proposerNouvelleCarteEtSacrifice(partie);
             }
 
             numeroPartie++;
 
-            // Réinitialiser les pioches pour la prochaine partie
             if (partiesJoueur < 3 && partiesAdversaire < 3) {
                 _adversaire = new Adversaire();
             }
         }
 
-        // Résultat final
         if (partiesJoueur >= 3) {
             System.out.println("=== VICTOIRE ! Vous avez gagné le jeu ! ===");
         } else {
@@ -76,7 +73,6 @@ public class Jeu {
         }
     }
 
-    //erturn true si le joueur gagne
     private boolean jouerPartie(Partie partie, int numeroPartie) {
         _joueur.reinitialiser();
         _adversaire.reinitialiser();
@@ -85,6 +81,9 @@ public class Jeu {
 
         while (!partie.partieFinie()) {
             System.out.println("--- Tour " + numeroTour + " ---");
+
+            // Activation de la croissance au début de chaque tour
+            partie.activerCroissance();
 
             // L'adversaire annonce ses prochaines cartes
             _adversaire.annoncerProchainTour(partie.getPlateau());
@@ -99,7 +98,7 @@ public class Jeu {
                 System.out.println(partie.attaquer(
                         partie.getPlateau().get_ligneAdversaire(),
                         partie.getPlateau().get_ligneJoueur(),
-                        false  // ← ajouter ça
+                        false
                 ));
                 System.out.println("Score après le tour adverse : " + partie.getBalanceScore());
             }
@@ -110,12 +109,9 @@ public class Jeu {
         return partie.verifierVictoire();
     }
 
-    //proposition des 2 carte elan vipere ou porc epic au 2eme tour
-
     private void proposerNouvelleCarteEtSacrifice(Partie partie) {
         System.out.println("\n=== Fin de la 2ème partie : choisissez une nouvelle carte ===");
 
-        // Générer 2 cartes aléatoires parmi les 3 disponibles
         List<Animal> cartesDisponibles = new ArrayList<>();
         cartesDisponibles.add(new Elan());
         cartesDisponibles.add(new Vipere());
@@ -142,7 +138,6 @@ public class Jeu {
                 + " | Sang: " + carte2.getSang()
                 + " | Os: " + carte2.getOs());
 
-        // Choix du joueur
         int choix = 0;
         while (choix != 1 && choix != 2) {
             System.out.print("Votre choix (1 ou 2) : ");

@@ -81,4 +81,11 @@ public class Joueur {
     public String toString() {
         return "Joueur [Score: " + m_score + ", Os: " + m_compteurOs + ", Cartes en main: " + m_main.getNombreCartes() + "]";
     }
+
+    public void depenseOs(int montant) {
+        m_compteurOs -= montant;
+        if (m_compteurOs < 0) {
+            m_compteurOs = 0;
+        }
+    }
 }
