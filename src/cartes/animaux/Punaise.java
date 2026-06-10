@@ -32,4 +32,8 @@ public class Punaise extends Animal implements Pouvoir {
     public String toString() {
         return super.toString() + " | Pouvoir: " + getNomPouvoir();
     }
+
+    public boolean appliquerPuant() {
+        return true;
+    }
 }
