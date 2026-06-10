@@ -1,11 +1,11 @@
 import cartes.animaux.*;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
 public class AnimalTest {
 
     @Test
-    void testStatsChat() {
+    public void testStatsChat() {
         Chat c = new Chat();
         assertEquals("Chat", c.getNom());
         assertEquals(1, c.getVie());
@@ -16,7 +16,7 @@ public class AnimalTest {
     }
 
     @Test
-    void testStatsCorbeau() {
+    public void testStatsCorbeau() {
         Corbeau c = new Corbeau();
         assertEquals(3, c.getVie());
         assertEquals(2, c.getPuissanceAttaque());
@@ -24,7 +24,7 @@ public class AnimalTest {
     }
 
     @Test
-    void testStatsGrizzly() {
+    public void testStatsGrizzly() {
         Grizzly g = new Grizzly();
         assertEquals(6, g.getVie());
         assertEquals(4, g.getPuissanceAttaque());
@@ -32,31 +32,31 @@ public class AnimalTest {
     }
 
     @Test
-    void testAttaquer() {
+    public void testAttaquer() {
         Loup l = new Loup();
         Hermine h = new Hermine();
         l.attaquer(h);
-        assertEquals(0, h.getVie()); // Hermine 3PV - 3att = 0
+        assertEquals(0, h.getVie());
     }
 
     @Test
-    void testSubirEffetPuant() {
+    public void testSubirEffetPuant() {
         Loup l = new Loup();
         l.subirEffetPuant();
-        assertEquals(2, l.getPuissanceAttaque()); // 3 - 1 = 2
+        assertEquals(2, l.getPuissanceAttaque());
     }
 
     @Test
-    void testSubirEffetPuantPasSousZero() {
+    public void testSubirEffetPuantPasSousZero() {
         Ecureuil e = new Ecureuil();
-        e.subirEffetPuant(); // attaque déjà à 0
+        e.subirEffetPuant();
         assertEquals(0, e.getPuissanceAttaque());
     }
 
     @Test
-    void testReduireAttaque() {
+    public void testReduireAttaque() {
         Grizzly g = new Grizzly();
         g.reduireAttaque(2);
-        assertEquals(2, g.getPuissanceAttaque()); // 4 - 2 = 2
+        assertEquals(2, g.getPuissanceAttaque());
     }
 }

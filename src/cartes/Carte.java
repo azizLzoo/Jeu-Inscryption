@@ -86,5 +86,9 @@ public class Carte {
         return "";
     }
 
+    public boolean appliquerPuant() {
+        return false;
+    }
+
 
 }
