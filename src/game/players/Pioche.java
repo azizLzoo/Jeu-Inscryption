@@ -48,7 +48,6 @@ public class Pioche {
         Collections.shuffle(m_pioche);
     }
 
-
     public List<Carte> getPioche() {
         return new ArrayList<>(m_pioche);
     }

@@ -155,5 +155,7 @@ public class Jeu {
         Animal carteChoisie = (choix == 1) ? carte1 : carte2;
         _joueur.getPioche().ajouterCarte(carteChoisie);
         System.out.println(carteChoisie.getNom() + " ajouté à votre pioche !");
+
+
     }
 }
