@@ -1,8 +1,6 @@
 package game.players;
 
 import cartes.Carte;
-import cartes.animaux.Animal;
-
 import java.util.Optional;
 
 public class Joueur {
@@ -13,19 +11,21 @@ public class Joueur {
     private final Pioche m_pioche;
 
     public Joueur() {
-        this.m_compteurOs = 0;
-        this.m_main = new Deck();
-        this.m_pioche = new Pioche();
-        this.m_pioche.initialiserPiocheDeDepart();
-        this.m_score = 0;
+        m_compteurOs = 0;
+        m_main = new Deck();
+        m_pioche = new Pioche();
+        m_pioche.initialiserPiocheDeDepart();
+        m_score = 0;
     }
 
     public int getScore() {
         return m_score;
     }
+
     public void gagnerPoint(int points) {
         m_score += points;
     }
+
     public Pioche getPioche() {
         return m_pioche;
     }
@@ -39,26 +39,27 @@ public class Joueur {
     }
 
     public Optional<Carte> piocher() {
-        Optional<Carte> carteTire = m_pioche.tirerCarte();
-
-        carteTire.ifPresent(carte -> {
-            m_main.ajouterCarte(carte);
-        });
-
-        return carteTire;
+        Optional<Carte> carteTiree = m_pioche.tirerCarte();
+        carteTiree.ifPresent(carte -> m_main.ajouterCarte(carte));
+        return carteTiree;
     }
 
     public String afficherMain() {
-        String main ="";
-        for(int i=0; i<m_main.getDeck() .size(); i++) {
-            main += String.format("Carte %d : %s [PV: %d] [Attaque : %d] [Sacrifice : %d ] [Os : %d]\n",
+        String main = "";
+        for (int i = 0; i < m_main.getDeck().size(); i++) {
+            Carte carte = getCarte(i);
+            String pouvoir = carte.getNomPouvoir();
+            String lignePouvoir = pouvoir.isEmpty() ? "" : " [Pouvoir : " + pouvoir + "]";
+            main += String.format("Carte %d : %s [PV: %d] [Attaque : %d] [Sang : %d] [Os : %d]%s\n",
                     (i + 1),
-                    getCarte(i).getNom(),
-                    getCarte(i).getVie(),
-                    getCarte(i).getPuissanceAttaque(),
-                    getCarte(i).getSacrifice(),
-                    getCarte(i).getOs()
-            );}
+                    carte.getNom(),
+                    carte.getVie(),
+                    carte.getPuissanceAttaque(),
+                    carte.getSang(),
+                    carte.getOs(),
+                    lignePouvoir
+            );
+        }
         return main;
     }
 
@@ -69,7 +70,6 @@ public class Joueur {
         m_pioche.initialiserPiocheDeDepart();
     }
 
-
     public void gagnerOs(int quantite) {
         m_compteurOs += quantite;
     }
@@ -78,15 +78,16 @@ public class Joueur {
         return m_compteurOs;
     }
 
-    @Override
-    public String toString() {
-        return "Joueur [Score: " + m_score + ", Os: " + m_compteurOs + ", Cartes en main: " + m_main.getNombreCartes() + "]";
-    }
-
     public void depenseOs(int montant) {
         m_compteurOs -= montant;
         if (m_compteurOs < 0) {
             m_compteurOs = 0;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Joueur [Score: " + m_score + ", Os: " + m_compteurOs
+                + ", Cartes en main: " + m_main.getNombreCartes() + "]";
     }
 }
