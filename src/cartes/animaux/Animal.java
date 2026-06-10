@@ -29,7 +29,7 @@ public class Animal extends Carte{
     }
 
     @Override
-    public int getOs() {
+    public Integer getOs() {
         return _os;
     }
 
