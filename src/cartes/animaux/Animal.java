@@ -28,6 +28,7 @@ public class Animal extends Carte{
         return _sang;
     }
 
+    @Override
     public int getOs() {
         return _os;
     }

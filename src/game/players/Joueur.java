@@ -51,12 +51,13 @@ public class Joueur {
     public String afficherMain() {
         String main ="";
         for(int i=0; i<m_main.getDeck() .size(); i++) {
-            main += String.format("Carte %d : %s [PV: %d] [Attaque : %d] [Sacrifice : %d \n",
+            main += String.format("Carte %d : %s [PV: %d] [Attaque : %d] [Sacrifice : %d ] [Os : %d]\n",
                     (i + 1),
                     getCarte(i).getNom(),
                     getCarte(i).getVie(),
                     getCarte(i).getPuissanceAttaque(),
-                    getCarte(i).getSacrifice()
+                    getCarte(i).getSacrifice(),
+                    getCarte(i).getOs()
             );}
         return main;
     }

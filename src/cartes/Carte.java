@@ -38,7 +38,9 @@ public class Carte {
     public int getSacrifice() {
         return 0;
     }
-
+    public int getOs() {
+        return 0;
+    }
 
     public boolean estVolant() {
         return false;
