@@ -2,7 +2,6 @@ package game;
 
 import cartes.Carte;
 import cartes.Pouvoir;
-import cartes.animaux.Animal;
 import game.affichage.DeroulePartie;
 import game.players.Joueur;
 import game.players.Adversaire;
@@ -64,6 +63,10 @@ public class Partie {
     }
 
     public String placerCarte(Carte carte, int position, Plateau plateau) throws Exception {
+        return placerCarteAvecSangDejaPage(carte, position, plateau, 0);
+    }
+
+    public String placerCarteAvecSangDejaPage(Carte carte, int position, Plateau plateau, int sangDejaPage) throws Exception {
         String txt = "";
         if (!plateau.emplacementLibreJoueur(position)) {
             throw new Exception("Emplacement occupé ! Choisissez une autre position.");
@@ -71,7 +74,7 @@ public class Partie {
         Deck main = _joueur.getMain();
         int compteurOs = _joueur.getCompteurOs();
 
-        int coutSang = carte.getSang();
+        int coutSang = carte.getSang() - sangDejaPage;
         int coutOs = carte.getOs();
 
         if (coutOs > 0) {
@@ -114,22 +117,22 @@ public class Partie {
                         str += "L'adversaire inflige " + degat + " directement !\n";
                     }
                 } else {
-                    // Piques Pointues : riposte avant l'attaque
                     if (ligneCible[i].subirPiquesPointues()) {
                         carte.recevoirDegats(1);
                         str += ligneCible[i].getNom() + " riposte avec Piques Pointues ! 1 dégât à "
                                 + carte.getNom() + "\n";
                     }
 
-                    // Puant : réduit l'attaque de la carte en face
-                    ligneCible[i].subirEffetPuant();
+                    if (ligneCible[i].appliquerPuant()) {
+                        carte.subirEffetPuant();
+                        str += ligneCible[i].getNom() + " est Puant ! "
+                                + carte.getNom() + " perd 1 attaque.\n";
+                    }
 
-                    // Attaque normale
                     ligneCible[i].recevoirDegats(degat);
                     str += (estJoueur ? "Vous infligez " : "L'adversaire inflige ")
                             + degat + " à " + ligneCible[i].getNom() + "\n";
 
-                    // Contact Mortel
                     if (carte.appliquerContactMortel()) {
                         ligneCible[i].subirContactMortel();
                         str += carte.getNom() + " applique Contact Mortel ! "
@@ -137,7 +140,6 @@ public class Partie {
                     }
                 }
 
-                // Coureur : se déplace après attaque
                 if (carte.appliquerCoureur()) {
                     ((Pouvoir) carte).activerPouvoir(_plateau, i, estJoueur);
                     str += carte.getNom() + " se déplace après son attaque !\n";

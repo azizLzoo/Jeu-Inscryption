@@ -61,7 +61,6 @@ public class DeroulePartie {
             }
         }
 
-        // Attaque en fin de tour
         System.out.println("\n--- Attaque du joueur ---");
         System.out.println(partie.attaquer(plateau.get_ligneJoueur(), plateau.get_ligneAdversaire(), true));
     }
@@ -91,6 +90,7 @@ public class DeroulePartie {
         }
 
         Carte carte = joueur.getCarte(numeroCarte - 1);
+        int sangDejaPage = 0;
 
         if (!plateau.emplacementLibreJoueur(index)) {
             int coutSang = carte.getSang();
@@ -107,7 +107,6 @@ public class DeroulePartie {
             }
             Carte sacrifiee = plateau.getCarteJoueur(index);
 
-            // Nombreuses Vies : le Chat reste sur le plateau
             if (sacrifiee.appliquerNombreusesVies()) {
                 ((Pouvoir) sacrifiee).activerPouvoir(plateau, index, true);
                 System.out.println(sacrifiee.getNom() + " a Nombreuses Vies, il reste sur le plateau !");
@@ -116,10 +115,11 @@ public class DeroulePartie {
             }
             joueur.gagnerOs(1);
             System.out.println(sacrifiee.getNom() + " sacrifié ! +1 os.");
+            sangDejaPage = 1; // ce sacrifice compte comme 1 sang payé
         }
 
         try {
-            String resultat = partie.placerCarte(carte, index, plateau);
+            String resultat = partie.placerCarteAvecSangDejaPage(carte, index, plateau, sangDejaPage);
             if (!resultat.isEmpty()) System.out.println(resultat);
         } catch (Exception e) {
             System.out.println("Erreur : " + e.getMessage());
@@ -170,7 +170,6 @@ public class DeroulePartie {
                 continue;
             }
 
-            // Nombreuses Vies : le Chat reste sur le plateau
             if (cible.appliquerNombreusesVies()) {
                 ((Pouvoir) cible).activerPouvoir(plateau, pos, true);
                 System.out.println(cible.getNom() + " a Nombreuses Vies, il reste sur le plateau !");
